@@ -1,10 +1,6 @@
 package com.aeropuerto.estructuras.heap;
 
-/**
- * Elemento de datos con clave de prioridad numérica para el Montículo Binario.
- *
- * @param <T> Tipo del dato almacenado (Aeronave, Vuelo, Equipaje, Pasajero)
- */
+// Elemento de datos con clave de prioridad numérica para el Montículo Binario.
 public class NodoPrioridad<T> {
 
     public T dato;

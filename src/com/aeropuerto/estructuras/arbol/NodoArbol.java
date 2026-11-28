@@ -1,12 +1,6 @@
 package com.aeropuerto.estructuras.arbol;
 
-/**
- * Nodo genérico para Estructuras Arborescentes (Árbol Binario de Búsqueda y AVL).
- * Diseñado con protección contra referencias nulas y balance de altura.
- *
- * @param <K> Tipo de la clave de ordenamiento (debe implementar Comparable)
- * @param <V> Tipo del valor o entidad asociada
- */
+// Nodo genérico para Estructuras Arborescentes (Árbol Binario de Búsqueda y AVL).
 public class NodoArbol<K extends Comparable<K>, V> {
 
     public K clave;

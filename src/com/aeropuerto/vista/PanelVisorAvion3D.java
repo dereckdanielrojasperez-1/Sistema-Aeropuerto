@@ -9,12 +9,7 @@ import java.awt.image.BufferedImage;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
 
-/**
- * Visualizador de Ficha Técnica Aeronáutica de Alta Definición (Airbus A320neo / Flota CORPAC S.A.).
- * Renderiza imágenes de alta resolución fotográficas y planos CAD técnicos con soporte para
- * zoom dinámico (0.5x a 3.5x), desplazamiento interactivo (pan), cuadrícula aeronáutica
- * y alternancia entre vista fotográfica real y plano esquemático de ingeniería.
- */
+// Visualizador de Ficha Técnica Aeronáutica de Alta Definición (Airbus A320neo / Flota CORPAC S.A.).
 public class PanelVisorAvion3D extends JPanel {
     private static final long serialVersionUID = 1L;
 

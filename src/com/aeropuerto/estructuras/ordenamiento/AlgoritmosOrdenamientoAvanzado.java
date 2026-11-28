@@ -4,19 +4,10 @@ import com.aeropuerto.modelo.Vuelo;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Módulo de Algoritmos de Ordenamiento Avanzado (Semana 12 - 15).
- * Implementa de forma pura (sin librerías java.util.Arrays.sort):
- * 1. Quicksort O(n log n)
- * 2. Mergesort O(n log n)
- * 3. Heapsort O(n log n)
- * 
- * Permite benchmarking comparativo con los algoritmos O(n^2) del avance anterior (Burbuja e Inserción).
- */
+// Algoritmos de ordenamiento basicos O(n^2) y avanzados O(n log n) con benchmarking
 public class AlgoritmosOrdenamientoAvanzado {
 
-    // 1. QUICKSORT (Divide y Vencerás In-Place) O(n log n)
-
+    // Quicksort por precio O(n log n)
     public static void quicksortPorPrecio(Vuelo[] arreglo, boolean ascendente) {
         if (arreglo != null && arreglo.length > 1) {
             quicksortPorPrecio(arreglo, 0, arreglo.length - 1, ascendente);
@@ -79,8 +70,7 @@ public class AlgoritmosOrdenamientoAvanzado {
         return i + 1;
     }
 
-    // 2. MERGESORT (Ordenamiento Estable Divide y Vencerás) O(n log n)
-
+    // Mergesort estable por precio y destino O(n log n)
     public static void mergesortPorPrecio(Vuelo[] arreglo, boolean ascendente) {
         if (arreglo != null && arreglo.length > 1) {
             mergesortPorPrecio(arreglo, 0, arreglo.length - 1, ascendente);
@@ -164,24 +154,22 @@ public class AlgoritmosOrdenamientoAvanzado {
         while (j < n2) arr[k++] = R[j++];
     }
 
-    // 3. HEAPSORT (Ordenamiento por Montículo) O(n log n)
-
+    // Heapsort por precio sobre monticulo O(n log n)
     public static void heapsortPorPrecio(Vuelo[] arreglo, boolean ascendente) {
         if (arreglo == null || arreglo.length <= 1) return;
         int n = arreglo.length;
 
-        // Construir Max-Heap
         for (int i = n / 2 - 1; i >= 0; i--) {
             amontonarPrecio(arreglo, n, i, ascendente);
         }
 
-        // Extraer elementos uno a uno
         for (int i = n - 1; i > 0; i--) {
             intercambiar(arreglo, 0, i);
             amontonarPrecio(arreglo, i, 0, ascendente);
         }
     }
 
+    // Shellsort por precio con incrementos decrecientes O(n^1.5)
     public static void shellsortPorPrecio(Vuelo[] arreglo, boolean ascendente) {
         if (arreglo == null || arreglo.length <= 1) return;
         int n = arreglo.length;
@@ -196,6 +184,28 @@ public class AlgoritmosOrdenamientoAvanzado {
                     j -= brecha;
                 }
                 arreglo[j] = temp;
+            }
+        }
+    }
+
+    // Ordenamiento por seleccion directa O(n^2)
+    public static void seleccionPorPrecio(Vuelo[] arreglo, boolean ascendente) {
+        if (arreglo == null || arreglo.length <= 1) return;
+        int n = arreglo.length;
+        for (int i = 0; i < n - 1; i++) {
+            int idxExtremo = i;
+            for (int j = i + 1; j < n; j++) {
+                if (arreglo[j] != null && arreglo[idxExtremo] != null) {
+                    boolean mejor = ascendente
+                            ? (arreglo[j].obtenerPrecioBase() < arreglo[idxExtremo].obtenerPrecioBase())
+                            : (arreglo[j].obtenerPrecioBase() > arreglo[idxExtremo].obtenerPrecioBase());
+                    if (mejor) {
+                        idxExtremo = j;
+                    }
+                }
+            }
+            if (idxExtremo != i) {
+                intercambiar(arreglo, i, idxExtremo);
             }
         }
     }
@@ -228,13 +238,13 @@ public class AlgoritmosOrdenamientoAvanzado {
     }
 
     private static void intercambiar(Vuelo[] arr, int i, int j) {
+        if (arr == null || i < 0 || j < 0 || i >= arr.length || j >= arr.length) return;
         Vuelo temp = arr[i];
         arr[i] = arr[j];
         arr[j] = temp;
     }
 
-    // BENCHMARKING COMPARATIVO DE RENDIMIENTO
-
+    // Benchmark comparativo en nanosegundos de algoritmos de ordenamiento
     public static String ejecutarBenchmark(Vuelo[] vuelosBase) {
         if (vuelosBase == null || vuelosBase.length == 0) {
             return "No hay vuelos para ejecutar el benchmark.";
@@ -247,6 +257,7 @@ public class AlgoritmosOrdenamientoAvanzado {
         Vuelo[] copia4 = clonar(vuelosBase);
         Vuelo[] copia5 = clonar(vuelosBase);
         Vuelo[] copia6 = clonar(vuelosBase);
+        Vuelo[] copia7 = clonar(vuelosBase);
 
         // 1. Burbuja O(n^2)
         long tInicio = System.nanoTime();
@@ -259,7 +270,7 @@ public class AlgoritmosOrdenamientoAvanzado {
         }
         long tBurbuja = System.nanoTime() - tInicio;
 
-        // 2. Inserción O(n^2)
+        // 2. Insercion O(n^2)
         tInicio = System.nanoTime();
         for (int i = 1; i < n; i++) {
             Vuelo actual = copia2[i];
@@ -272,37 +283,43 @@ public class AlgoritmosOrdenamientoAvanzado {
         }
         long tInsercion = System.nanoTime() - tInicio;
 
-        // 3. Quicksort O(n log n)
+        // 3. Seleccion O(n^2)
         tInicio = System.nanoTime();
-        quicksortPorPrecio(copia3, 0, n - 1, true);
-        long tQuicksort = System.nanoTime() - tInicio;
+        seleccionPorPrecio(copia7, true);
+        long tSeleccion = System.nanoTime() - tInicio;
 
-        // 4. Mergesort O(n log n)
-        tInicio = System.nanoTime();
-        mergesortPorPrecio(copia4, 0, n - 1, true);
-        long tMergesort = System.nanoTime() - tInicio;
-
-        // 5. Heapsort O(n log n)
-        tInicio = System.nanoTime();
-        heapsortPorPrecio(copia5, true);
-        long tHeapsort = System.nanoTime() - tInicio;
-
-        // 6. Shellsort O(n^1.5)
+        // 4. Shellsort O(n^1.5)
         tInicio = System.nanoTime();
         shellsortPorPrecio(copia6, true);
         long tShellsort = System.nanoTime() - tInicio;
 
+        // 5. Quicksort O(n log n)
+        tInicio = System.nanoTime();
+        quicksortPorPrecio(copia3, 0, n - 1, true);
+        long tQuicksort = System.nanoTime() - tInicio;
+
+        // 6. Mergesort O(n log n)
+        tInicio = System.nanoTime();
+        mergesortPorPrecio(copia4, 0, n - 1, true);
+        long tMergesort = System.nanoTime() - tInicio;
+
+        // 7. Heapsort O(n log n)
+        tInicio = System.nanoTime();
+        heapsortPorPrecio(copia5, true);
+        long tHeapsort = System.nanoTime() - tInicio;
+
         StringBuilder sb = new StringBuilder();
-        sb.append("    BENCHMARKING DE ALGORITMOS DE ORDENAMIENTO (SEMANA 15 - CORPAC)\n");
-        sb.append(String.format("Volumen de Datos Evaluado: %d registros de vuelos comerciales\n\n", n));
-        sb.append(String.format("%-22s %-16s %-18s %s\n", "Algoritmo", "Complejidad", "Tiempo (ns)", "Tiempo (µs)"));
+        sb.append("BENCHMARKING DE ALGORITMOS DE ORDENAMIENTO - CORPAC S.A.\n");
+        sb.append(String.format("Volumen Evaluado: %d registros de vuelos comerciales\n\n", n));
+        sb.append(String.format("%-24s %-16s %-18s %s\n", "Algoritmo", "Complejidad", "Tiempo (ns)", "Tiempo (µs)"));
         sb.append("--------------------------------------------------------------------------------\n");
-        sb.append(String.format("%-22s %-16s %-18d %.2f µs\n", "Burbuja (Bubble)", "O(n²)", tBurbuja, tBurbuja / 1000.0));
-        sb.append(String.format("%-22s %-16s %-18d %.2f µs\n", "Inserción (Insertion)", "O(n²)", tInsercion, tInsercion / 1000.0));
-        sb.append(String.format("%-22s %-16s %-18d %.2f µs (Brechas h)\n", "Shellsort (Incrementos)", "O(n^1.5)", tShellsort, tShellsort / 1000.0));
-        sb.append(String.format("%-22s %-16s %-18d %.2f µs (Recomendado)\n", "Quicksort (Hoare)", "O(n log n)", tQuicksort, tQuicksort / 1000.0));
-        sb.append(String.format("%-22s %-16s %-18d %.2f µs (Estable)\n", "Mergesort (Mezcla)", "O(n log n)", tMergesort, tMergesort / 1000.0));
-        sb.append(String.format("%-22s %-16s %-18d %.2f µs (Heap in-place)\n", "Heapsort (Montículo)", "O(n log n)", tHeapsort, tHeapsort / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs\n", "Burbuja (Bubble)", "O(n²)", tBurbuja, tBurbuja / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs\n", "Inserción (Insertion)", "O(n²)", tInsercion, tInsercion / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs\n", "Selección (Selection)", "O(n²)", tSeleccion, tSeleccion / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs (Brechas h)\n", "Shellsort (Incrementos)", "O(n^1.5)", tShellsort, tShellsort / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs (Recomendado)\n", "Quicksort (Hoare)", "O(n log n)", tQuicksort, tQuicksort / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs (Estable)\n", "Mergesort (Mezcla)", "O(n log n)", tMergesort, tMergesort / 1000.0));
+        sb.append(String.format("%-24s %-16s %-18d %.2f µs (Heap in-place)\n", "Heapsort (Montículo)", "O(n log n)", tHeapsort, tHeapsort / 1000.0));
 
         return sb.toString();
     }
@@ -331,7 +348,6 @@ public class AlgoritmosOrdenamientoAvanzado {
         Vuelo[] c3 = clonar(vuelosBase);
         Vuelo[] c4 = clonar(vuelosBase);
         Vuelo[] c5 = clonar(vuelosBase);
-        Vuelo[] c6 = clonar(vuelosBase);
 
         // 1. Burbuja
         long tIni = System.nanoTime();
@@ -344,7 +360,7 @@ public class AlgoritmosOrdenamientoAvanzado {
         }
         lista.add(new ResultadoBenchmark("Burbuja (Bubble)", "O(n²)", System.nanoTime() - tIni, true));
 
-        // 2. Inserción
+        // 2. Insercion
         tIni = System.nanoTime();
         for (int i = 1; i < n; i++) {
             Vuelo act = c2[i];

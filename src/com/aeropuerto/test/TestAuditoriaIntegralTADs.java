@@ -17,15 +17,7 @@ import com.aeropuerto.servicio.ServicioAeropuerto;
 
 import java.util.List;
 
-/**
- * Suite Oficial de Pruebas Unitarias y Auditoría de Estructuras de Datos (TADs).
- * Ejecuta pruebas automatizadas de cobertura para validar:
- * - Ausencia de excepciones no controladas (NPE, ArrayIndexOutOfBounds, StackOverflowError).
- * - Correcta complejidad y estabilidad de algoritmos.
- * - Manejo riguroso de casos borde (vacío, 1 elemento, duplicados, límites).
- * - Algoritmos Avanzados Semana 15: AVL (4 rotaciones), Grafos (Prim, Kruskal, Floyd-Warshall),
- *   Tablas Hash con Rehashing, Montículo Binario (Min-Heap), y Ordenamientos O(n log n).
- */
+// Suite Oficial de Pruebas Unitarias y Auditoría de Estructuras de Datos (TADs).
 public class TestAuditoriaIntegralTADs {
 
     private static int pruebasTotales = 0;
@@ -43,8 +35,7 @@ public class TestAuditoriaIntegralTADs {
 
     public static void main(String[] args) {
         System.out.println("================================================================================");
-        System.out.println("       SUITE AUTOMATIZADA DE AUDITORÍA Y CONTROL DE CALIDAD - CORPAC");
-        System.out.println("                   AVANCE INTEGRAL SEMANA 15 (AED)");
+        System.out.println("       SUITE AUTOMATIZADA DE AUDITORÍA Y CONTROL DE CALIDAD - CORPAC S.A.");
         System.out.println("================================================================================\n");
 
         probarListaSimple();
@@ -554,24 +545,51 @@ public class TestAuditoriaIntegralTADs {
         }
         afirmar(heapOk && copiaHeap[0].obtenerPrecioBase() == 500.0, "Heapsort O(n log n) ordenó tarifas descendentemente (500 .. 150)");
 
+        // Selección directa O(n^2) por precio ascendente
+        Vuelo[] copiaSel = vuelosPrueba.clone();
+        AlgoritmosOrdenamientoAvanzado.seleccionPorPrecio(copiaSel, true);
+        afirmar(copiaSel[0].obtenerPrecioBase() == 150.0 && copiaSel[copiaSel.length - 1].obtenerPrecioBase() == 500.0,
+                "Ordenamiento por Selección O(n^2) ordenó tarifas ascendentemente (150 .. 500)");
+
         // Benchmarking comparativo
         List<ResultadoBenchmark> bench = AlgoritmosOrdenamientoAvanzado.ejecutarBenchmarkComparativo(vuelosPrueba);
         afirmar(bench != null && bench.size() == 5, "Benchmarking evaluó los 5 algoritmos (Burbuja, Inserción, Quicksort, Mergesort, Heapsort)");
         afirmar(bench.get(0).tiempoNanos >= 0, "Tiempo medido de ejecución en nanosegundos es consistente y no negativo");
     }
 
-    // 16. SERVICIO CENTRAL Y AUDITORÍA DE SALUD (12 ESTRUCTURAS)
+    // 16. SERVICIO CENTRAL, PATRONES Y PERSISTENCIA MYSQL
     private static void probarServicioYAuditoria() {
-        System.out.println("\n--- [16] PRUEBAS DE CAPA DE SERVICIO Y AUDITORÍA DE SALUD (12 TADs) ---");
+        System.out.println("\n--- [16] PRUEBAS DE CAPA DE SERVICIO, PATRONES Y AUDITORÍA (12 TADs) ---");
         ControladorAeropuerto ctrl = new ControladorAeropuerto();
         ctrl.cargarDatosDemostracion();
 
         ServicioAeropuerto servicio = ServicioAeropuerto.obtenerInstancia();
         afirmar(servicio != null, "Instancia Singleton de ServicioAeropuerto obtenida");
+        afirmar(!servicio.obtenerModulosRegistrados().isEmpty(), "Patrón ModuloExtensible activo con módulos registrados");
+
+        // Eliminación en ABB y modo Max-Heap
+        ArbolBinarioBusqueda<String, Integer> abbDel = new ArbolBinarioBusqueda<>();
+        abbDel.insertar("20", 20);
+        abbDel.insertar("10", 10);
+        abbDel.insertar("30", 30);
+        abbDel.insertar("25", 25);
+        boolean eliminadoAbb = abbDel.eliminar("20");
+        afirmar(eliminadoAbb && abbDel.tamano() == 3 && abbDel.buscar("20") == null && abbDel.buscar("25") == 25,
+                "Eliminación de nodo con dos hijos en ABB conserva integridad del subárbol");
+
+        MonticuloBinario<String> maxHeap = new MonticuloBinario<>(true);
+        maxHeap.insertar("Vuelo-Low", 1);
+        maxHeap.insertar("Vuelo-High", 9);
+        maxHeap.insertar("Vuelo-Mid", 5);
+        afirmar("Vuelo-High".equals(maxHeap.extraerMaximo()) && "Vuelo-Mid".equals(maxHeap.extraerMaximo()),
+                "MonticuloBinario(true) opera como Max-Heap extrayendo máxima prioridad en O(log n)");
 
         String reporte = servicio.ejecutarDiagnosticoIntegralTADs(ctrl);
         afirmar(reporte != null && reporte.contains("12 de 12 Estructuras y TADs verificados"),
                 "Diagnóstico Integral de TADs ejecutado en modo lectura verificando las 12 estructuras al 100%");
+
+        afirmar(com.aeropuerto.util.ConexionBD.estaConectado(),
+                "Conexión activa en tiempo real con servidor MySQL 9.7 (puerto 3306 / aeropuerto_db)");
 
         // Despacho digital de comprobantes SUNAT por correo electrónico (Requisito Académico)
         com.aeropuerto.servicio.ServicioCorreo srvCorreo = com.aeropuerto.servicio.ServicioCorreo.obtenerInstancia();

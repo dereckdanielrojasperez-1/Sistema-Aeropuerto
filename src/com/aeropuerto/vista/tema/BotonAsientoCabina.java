@@ -14,14 +14,7 @@ import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-/**
- * Botón para la matriz física de cabina (Airbus A320neo) con esquinas redondeadas
- * (radio 8), efecto hover de vidrio, y estados semánticos:
- * - Verde esmeralda translúcido (Libre)
- * - Rojo apagado (Ocupado)
- * - Azul cyan brillante con borde blanco (Seleccionado)
- * - Dorado ámbar (VIP Libre)
- */
+// Botón para la matriz física de cabina (Airbus A320neo) con esquinas redondeadas
 public class BotonAsientoCabina extends JButton {
 
     private static final long serialVersionUID = 1L;

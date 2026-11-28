@@ -3,6 +3,7 @@ package com.aeropuerto.controlador;
 import com.aeropuerto.dao.AeropuertoDAO;
 import com.aeropuerto.dao.AsientoDAO;
 import com.aeropuerto.dao.EquipajeDAO;
+import com.aeropuerto.dao.PasajeDAO;
 import com.aeropuerto.dao.PuertaDAO;
 import com.aeropuerto.dao.RutaDAO;
 import com.aeropuerto.dao.SupervisorDAO;
@@ -75,6 +76,7 @@ public class ControladorAeropuerto {
     private PuertaDAO puertaDAO;
     private AeropuertoDAO aeropuertoDAO;
     private SupervisorDAO supervisorDAO;
+    private PasajeDAO pasajeDAO;
 
     public ControladorAeropuerto() {
         this.vuelos = new Vuelo[20];
@@ -101,7 +103,9 @@ public class ControladorAeropuerto {
         this.puertaDAO = new PuertaDAO();
         this.aeropuertoDAO = new AeropuertoDAO();
         this.supervisorDAO = new SupervisorDAO();
+        this.pasajeDAO = new PasajeDAO();
 
+        ConexionBD.inicializarTablas();
         inicializarDatosBase();
         cargarDesdeBD();
         sincronizarIndiceArbol();
@@ -193,6 +197,12 @@ public class ControladorAeropuerto {
             agregarVueloLocal(new Vuelo("CP-2029", "Lima", "Chiclayo", "2026-10-06", "08:40", "10:00", 80, 125.0, "Turista"));
             agregarVueloLocal(new Vuelo("CP-2039", "Lima", "Chiclayo", "2026-10-06", "19:00", "20:20", 80, 140.0, "Ejecutiva"));
 
+            if (ConexionBD.estaConectado()) {
+                for (int i = 0; i < contadorVuelos; i++) {
+                    asegurarVueloEnBD(vuelos[i]);
+                }
+            }
+
             seleccionarVueloActivo("CP-2024");
             ocuparAsiento(0, 0, "45892147");
             ocuparAsiento(0, 1, "72314589");
@@ -248,7 +258,7 @@ public class ControladorAeropuerto {
         }
     }
 
-    // Insercion local en arreglo
+    // Insercion local en arreglo con respaldo automatico en MySQL si esta conectado
     private void agregarVueloLocal(Vuelo vuelo) {
         if (vuelo == null) return;
         if (contadorVuelos >= vuelos.length) {
@@ -258,6 +268,14 @@ public class ControladorAeropuerto {
         contadorVuelos++;
         estaOrdenadoPorCodigo = false;
         sincronizarIndiceArbol();
+    }
+
+    private void asegurarVueloEnBD(Vuelo vuelo) {
+        if (vuelo != null && ConexionBD.estaConectado()) {
+            if (vueloDAO.buscarPorCodigo(vuelo.obtenerCodigo()) == null) {
+                vueloDAO.insertar(vuelo);
+            }
+        }
     }
 
     // Redimensionamiento dinamico de arreglos
@@ -413,7 +431,7 @@ public class ControladorAeropuerto {
         return copia;
     }
 
-    // Comparacion de arreglos de vuelos (Unidad 1 - Silabo)
+    // Comparacion de arreglos de vuelos
     public boolean compararArreglosVuelos(Vuelo[] arr1, Vuelo[] arr2) {
         if (arr1 == null || arr2 == null) return arr1 == arr2;
         if (arr1.length != arr2.length) return false;
@@ -432,7 +450,7 @@ public class ControladorAeropuerto {
         Vuelo[] copia = clonarArregloVuelos();
         boolean sonIguales = compararArreglosVuelos(vuelos, copia);
         StringBuilder sb = new StringBuilder();
-        sb.append("=== COMPARACIÓN FORMAL DE ARREGLOS VUELO[] (UNIDAD 1 - SÍLABO UTP) ===\n\n");
+        sb.append("COMPARACIÓN DE ARREGLOS DE VUELOS (Vuelo[])\n\n");
         sb.append("Arreglo Principal (vuelos[]): ").append(contadorVuelos).append(" vuelos en memoria activa.\n");
         sb.append("Arreglo Respaldo (copia[]):   ").append(copia.length).append(" vuelos clonados de forma física independiente.\n\n");
         sb.append("Algoritmo Evaluado: Comparación secuencial posición por posición O(n).\n");
@@ -449,7 +467,7 @@ public class ControladorAeropuerto {
         return sb.toString();
     }
 
-    // Fusion de dos arreglos de vuelos en uno nuevo (Unidad 1 - Silabo)
+    // Fusion de dos arreglos de vuelos en uno nuevo
     public Vuelo[] fusionarArreglosVuelos(Vuelo[] arr1, Vuelo[] arr2) {
         int n1 = (arr1 != null) ? arr1.length : 0;
         int n2 = (arr2 != null) ? arr2.length : 0;
@@ -474,7 +492,7 @@ public class ControladorAeropuerto {
         Vuelo[] fusion = fusionarArreglosVuelos(activos, itinerarioEspecial);
 
         StringBuilder sb = new StringBuilder();
-        sb.append("=== FUSIÓN DE ARREGLOS ESTÁTICOS VUELO[] (UNIDAD 1 - SÍLABO UTP) ===\n\n");
+        sb.append("FUSIÓN DE ARREGLOS ESTÁTICOS DE VUELOS (Vuelo[])\n\n");
         sb.append("Arreglo Base A (Operaciones Troncales): ").append(contadorVuelos).append(" vuelos activos.\n");
         sb.append("Arreglo B (Rutas Especiales/Chachapoyas y Tumbes): ").append(itinerarioEspecial.length).append(" vuelos adicionales.\n");
         sb.append("Nuevo Arreglo Resultante (A + B): ").append(fusion.length).append(" vuelos en nuevo bloque continuo O(n1 + n2).\n\n");
@@ -647,7 +665,12 @@ public class ControladorAeropuerto {
                 pilaDeshacerReservas.apilar(new AccionReserva(codigoVueloActivo, fila, columna, dniPasajero));
             }
             if (ConexionBD.estaConectado()) {
+                asegurarVueloEnBD(vActivo);
                 asientoDAO.ocuparAsiento(codigoVueloActivo, fila, columna, dniPasajero);
+                String usr = (usuarioActual != null && usuarioActual.obtenerUsuario() != null) ? usuarioActual.obtenerUsuario() : "pasajero";
+                String idPasaje = codigoVueloActivo + "-" + (fila + 1) + ((char) ('A' + columna));
+                double costo = calcularCostoAsiento(fila, columna, vActivo.obtenerPrecioBase());
+                pasajeDAO.insertar(idPasaje, usr, codigoVueloActivo, dniPasajero, "Pasajero " + dniPasajero, fila, columna, costo);
             }
             return true;
         }
@@ -664,6 +687,7 @@ public class ControladorAeropuerto {
             avion.liberarAsiento(fila, columna);
             if (ConexionBD.estaConectado()) {
                 asientoDAO.liberarAsiento(codigoVueloActivo, fila, columna);
+                pasajeDAO.cancelarPorAsiento(codigoVueloActivo, fila, columna);
             }
             return true;
         }
@@ -685,6 +709,7 @@ public class ControladorAeropuerto {
                 }
                 if (ConexionBD.estaConectado()) {
                     asientoDAO.liberarAsiento(accion.obtenerCodigoVuelo(), accion.obtenerFila(), accion.obtenerColumna());
+                    pasajeDAO.cancelarPorAsiento(accion.obtenerCodigoVuelo(), accion.obtenerFila(), accion.obtenerColumna());
                 }
             }
         }
@@ -813,10 +838,12 @@ public class ControladorAeropuerto {
         return listaPuertas;
     }
 
-    // Delegacion de Equipaje con persistencia
+    // Registro de equipaje con validacion FK y persistencia en MySQL
     public boolean agregarEquipaje(Equipaje e) {
         if (listaEquipaje.agregarMaleta(e)) {
             if (ConexionBD.estaConectado()) {
+                Vuelo vRef = buscarVueloPorCodigo(e.obtenerCodigoVuelo());
+                if (vRef != null) asegurarVueloEnBD(vRef);
                 equipajeDAO.insertar(e);
             }
             return true;
@@ -1017,6 +1044,7 @@ public class ControladorAeropuerto {
         this.contadorSupervisores = 0;
 
         if (vaciarMySQL && ConexionBD.estaConectado()) {
+            pasajeDAO.vaciarTabla();
             asientoDAO.vaciarTabla();
             equipajeDAO.vaciarTabla();
             rutaDAO.vaciarTabla();
@@ -1164,10 +1192,8 @@ public class ControladorAeropuerto {
 
     // Conteo de registros en tablas MySQL en tiempo real
     public int[] obtenerConteoRegistrosBD() {
-        int[] conteos = new int[8]; // [vuelos, asientos, equipaje, rutas, puertas, usuarios, aeropuertos, supervisores]
+        int[] conteos = new int[8];
         if (!ConexionBD.estaConectado()) return conteos;
-        java.sql.Connection conn = ConexionBD.obtenerConexion();
-        if (conn == null) return conteos;
 
         String[] consultas = {
             "SELECT COUNT(*) FROM vuelos",
@@ -1179,22 +1205,18 @@ public class ControladorAeropuerto {
             "SELECT COUNT(*) FROM aeropuertos",
             "SELECT COUNT(*) FROM supervisores"
         };
-        try {
-            java.sql.Statement stmt = conn.createStatement();
-            for (int i = 0; i < consultas.length; i++) {
-                try {
-                    java.sql.ResultSet rs = stmt.executeQuery(consultas[i]);
-                    if (rs.next()) conteos[i] = rs.getInt(1);
-                    rs.close();
-                } catch (Exception ex) {
-                    conteos[i] = 0;
+        try (java.sql.Connection conn = ConexionBD.obtenerConexion()) {
+            if (conn == null) return conteos;
+            try (java.sql.Statement stmt = conn.createStatement()) {
+                for (int i = 0; i < consultas.length; i++) {
+                    try (java.sql.ResultSet rs = stmt.executeQuery(consultas[i])) {
+                        if (rs.next()) conteos[i] = rs.getInt(1);
+                    } catch (Exception ex) {
+                        conteos[i] = 0;
+                    }
                 }
             }
-            stmt.close();
-        } catch (Exception e) {
-        } finally {
-            try { conn.close(); } catch (Exception ex) {}
-        }
+        } catch (Exception ignored) {}
         return conteos;
     }
 

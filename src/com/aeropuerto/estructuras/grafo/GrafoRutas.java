@@ -63,15 +63,7 @@ public class GrafoRutas {
         return conteoTotal;
     }
 
-    /**
-     * Algoritmo de Dijkstra para encontrar la ruta de menor costo entre dos aeropuertos.
-     * Complejidad O((V + E) log V).
-     *
-     * Relajación de Aristas:
-     * Si la distancia acumulada hasta el nodo actual más el peso de la arista hacia el
-     * vecino es estrictamente menor que la distancia conocida hacia el vecino, se actualiza
-     * su distancia mínima y se registra el nodo actual como su predecesor en la ruta.
-     */
+    // Algoritmo de Dijkstra para encontrar la ruta de menor costo entre dos aeropuertos.
     public List<Vertice> obtenerRutaOptimaDijkstra(String origen, String destino) {
         List<Vertice> ruta = new ArrayList<>();
         if (origen == null || destino == null) return ruta;
@@ -134,9 +126,7 @@ public class GrafoRutas {
         return ruta;
     }
 
-    /**
-     * Recorrido BFS (Amplitud) desde un aeropuerto inicial.
-     */
+    // Recorrido BFS (Amplitud) desde un aeropuerto inicial.
     public List<String> recorridoBFS(String origen) {
         List<String> ordenVisita = new ArrayList<>();
         if (origen == null || !vertices.containsKey(origen.trim().toUpperCase())) return ordenVisita;
@@ -166,9 +156,7 @@ public class GrafoRutas {
         return ordenVisita;
     }
 
-    /**
-     * Recorrido DFS Iterativo (Profundidad): Pila explícita, libre de desbordamiento de pila.
-     */
+    // Recorrido DFS Iterativo (Profundidad): Pila explícita, libre de desbordamiento de pila.
     public List<String> recorridoDFSIterativo(String origen) {
         List<String> ordenVisita = new ArrayList<>();
         if (origen == null || !vertices.containsKey(origen.trim().toUpperCase())) return ordenVisita;
@@ -200,9 +188,7 @@ public class GrafoRutas {
         return ordenVisita;
     }
 
-    /**
-     * Genera la matriz de adyacencia de costos entre todos los aeropuertos registrados.
-     */
+    // Genera la matriz de adyacencia de costos entre todos los aeropuertos registrados.
     public double[][] generarMatrizAdyacenciaCostos() {
         int n = vertices.size();
         double[][] matriz = new double[n][n];
@@ -233,11 +219,7 @@ public class GrafoRutas {
         return new ArrayList<>(vertices.values());
     }
 
-    /**
-     * Algoritmo de Prim para Árbol de Expansión Mínima (MST).
-     * Selecciona progresivamente la arista de menor peso que conecta un vértice
-     * visitado con uno no visitado, garantizando costo total mínimo sin ciclos.
-     */
+    // Algoritmo de Prim para Árbol de Expansión Mínima (MST).
     public ResultadoMST calcularMSTPrim(String verticeInicial) {
         List<Arista> aristasMST = new ArrayList<>();
         double costoTotal = 0.0;
@@ -284,12 +266,7 @@ public class GrafoRutas {
         return new ResultadoMST("Prim", aristasMST, costoTotal, distanciaTotal);
     }
 
-    /**
-     * Algoritmo de Kruskal para Árbol de Expansión Mínima (MST).
-     * Utiliza la estructura de conjuntos disjuntos (Union-Find / DSU con compresión de caminos
-     * y unión por rango) para detectar ciclos al incorporar aristas en orden ascendente de costo.
-     * Complejidad: O(E log E) para el ordenamiento + O(E * α(V)) para las operaciones DSU.
-     */
+    // Algoritmo de Kruskal para Árbol de Expansión Mínima (MST).
     public ResultadoMST calcularMSTKruskal() {
         List<Arista> aristasMST = new ArrayList<>();
         double costoTotal = 0.0;
@@ -350,10 +327,7 @@ public class GrafoRutas {
         return new ResultadoMST("Kruskal", aristasMST, costoTotal, distanciaTotal);
     }
 
-    /**
-     * DSU: Búsqueda con Compresión de Caminos (Path Compression).
-     * Aplana el árbol asignando directamente el nodo representativo a cada nodo visitado.
-     */
+    // DSU: Búsqueda con Compresión de Caminos (Path Compression).
     private String encontrarRaizDSU(Map<String, String> padre, String nodo) {
         if (!padre.get(nodo).equals(nodo)) {
             padre.put(nodo, encontrarRaizDSU(padre, padre.get(nodo)));
@@ -361,10 +335,7 @@ public class GrafoRutas {
         return padre.get(nodo);
     }
 
-    /**
-     * DSU: Unión por Rango (Union by Rank).
-     * Mantiene el árbol balanceado uniendo el árbol de menor profundidad bajo la raíz del mayor.
-     */
+    // DSU: Unión por Rango (Union by Rank).
     private void unirDSU(Map<String, String> padre, Map<String, Integer> rango, String raizX, String raizY) {
         int rangoX = rango.get(raizX);
         int rangoY = rango.get(raizY);
@@ -379,11 +350,7 @@ public class GrafoRutas {
         }
     }
 
-    /**
-     * Algoritmo de Floyd-Warshall O(V^3).
-     * Calcula la matriz de costos mínimos para todos los pares de aeropuertos
-     * mediante programación dinámica iterativa sobre nodos intermedios k.
-     */
+    // Algoritmo de Floyd-Warshall O(V^3).
     public ResultadoFloydWarshall calcularFloydWarshall() {
         int totalVertices = vertices.size();
         List<String> codigos = new ArrayList<>(vertices.keySet());

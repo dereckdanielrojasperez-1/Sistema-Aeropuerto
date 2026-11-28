@@ -25,14 +25,7 @@ import java.util.Properties;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 
-/**
- * Servicio Oficial de Mensajería y Despacho de Comprobantes Electrónicos por Correo.
- * Soporta:
- *  1. Envío directo por protocolo RFC 5321 SMTP sobre SSL (puerto 465) hacia Gmail/servidores corporativos.
- *  2. Despacho directo hacia Gmail Web (mail.google.com) con comprobante pre-cargado para envío en 1 clic.
- *  3. Generación y almacenamiento local de Boletas Electrónicas HTML y de texto plano SUNAT.
- *  4. Compatibilidad académica estricta (puro Java SE, sin librerías externas pesadas).
- */
+// Servicio Oficial de Mensajería y Despacho de Comprobantes Electrónicos por Correo.
 public class ServicioCorreo {
 
     private static ServicioCorreo instancia;
@@ -111,9 +104,7 @@ public class ServicioCorreo {
         return instancia;
     }
 
-    /**
-     * Carga la configuración del servidor SMTP desde config_correo.properties o del usuario.
-     */
+    // Carga la configuración del servidor SMTP desde config_correo.properties o del usuario.
     public synchronized void cargarConfiguracion() {
         configuracionSmtp.setProperty("smtp.servidor", DEFAULT_HOST);
         configuracionSmtp.setProperty("smtp.puerto", String.valueOf(DEFAULT_PORT));
@@ -142,9 +133,7 @@ public class ServicioCorreo {
         return f1;
     }
 
-    /**
-     * Guarda la configuración de correo en disco para persistencia.
-     */
+    // Guarda la configuración de correo en disco para persistencia.
     public synchronized void guardarConfiguracion(String servidor, int puerto, String remitente, String password, String nombreRemitente) {
         configuracionSmtp.setProperty("smtp.servidor", (servidor != null && !servidor.trim().isEmpty()) ? servidor.trim() : DEFAULT_HOST);
         configuracionSmtp.setProperty("smtp.puerto", String.valueOf(puerto > 0 ? puerto : DEFAULT_PORT));
@@ -198,18 +187,14 @@ public class ServicioCorreo {
         return configuracionSmtp.getProperty("smtp.nombre_remitente", DEFAULT_NOMBRE).trim();
     }
 
-    /**
-     * Valida si la cadena tiene un formato mínimo de correo electrónico.
-     */
+    // Valida si la cadena tiene un formato mínimo de correo electrónico.
     public static boolean esCorreoValido(String correo) {
         if (correo == null) return false;
         String c = correo.trim();
         return c.length() >= 5 && c.contains("@") && c.contains(".") && !c.startsWith("@") && !c.endsWith("@");
     }
 
-    /**
-     * Prueba la conexión con el servidor SMTP SSL y valida credenciales si fueron proporcionadas.
-     */
+    // Prueba la conexión con el servidor SMTP SSL y valida credenciales si fueron proporcionadas.
     public ResultadoSmtp probarConexionSmtp(String host, int port, String user, String pass) {
         String h = (host != null && !host.trim().isEmpty()) ? host.trim() : DEFAULT_HOST;
         int p = port > 0 ? port : DEFAULT_PORT;
@@ -269,9 +254,7 @@ public class ServicioCorreo {
         }
     }
 
-    /**
-     * Envía un correo electrónico directamente a través del protocolo SMTP sobre SSL.
-     */
+    // Envía un correo electrónico directamente a través del protocolo SMTP sobre SSL.
     public ResultadoSmtp enviarSmtpDirecto(String remitente, String password, String nombreRemitente,
                                            String destinatario, String asunto,
                                            String contenidoHtml, String contenidoPlano) {
@@ -419,9 +402,7 @@ public class ServicioCorreo {
         return r;
     }
 
-    /**
-     * Abre Google Gmail en el navegador con el destinatario, asunto y voucher listos para enviar en 1 clic.
-     */
+    // Abre Google Gmail en el navegador con el destinatario, asunto y voucher listos para enviar en 1 c...
     public boolean abrirGmailWeb(String destinatario, String asunto, String cuerpoPlano) {
         try {
             if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
@@ -438,9 +419,7 @@ public class ServicioCorreo {
         return false;
     }
 
-    /**
-     * Intenta abrir el cliente de correo predeterminado del sistema (Outlook/Thunderbird/Mail).
-     */
+    // Intenta abrir el cliente de correo predeterminado del sistema (Outlook/Thunderbird/Mail).
     public boolean abrirClienteCorreoSistema(String correoDestino, String numeroSerie, String localizador, String cuerpoPlano) {
         try {
             if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.MAIL)) {
@@ -455,11 +434,7 @@ public class ServicioCorreo {
         return false;
     }
 
-    /**
-     * Despacha la Boleta Electrónica y Pase de Abordar al correo del pasajero,
-     * generando el comprobante digital en HTML interactivo, archivándolo localmente y
-     * preparando la transmisión SMTP/Web.
-     */
+    // Despacha la Boleta Electrónica y Pase de Abordar al correo del pasajero,
     public RegistroEnvioCorreo enviarBoletaPorCorreo(String correoDestino,
                                                      String nombrePasajero,
                                                      String dniPasajero,
@@ -544,9 +519,7 @@ public class ServicioCorreo {
                 localizador, textoVoucherPlano);
     }
 
-    /**
-     * Genera el cuerpo de texto plano formal del voucher para visualización en clientes de correo y Gmail.
-     */
+    // Genera el cuerpo de texto plano formal del voucher para visualización en clientes de correo y Gmail.
     public String generarTextoPlanoBoleta(String correo, String nombre, String dni,
                                           String numeroSerie, String codigoVuelo,
                                           String origen, String destino,
@@ -593,10 +566,7 @@ public class ServicioCorreo {
                 "================================================================================\n";
     }
 
-    /**
-     * Genera una plantilla de correo electrónico HTML moderna, corporativa y responsive
-     * con la identidad visual institucional de CORPAC S.A.
-     */
+    // Genera una plantilla de correo electrónico HTML moderna, corporativa y responsive
     public String generarPlantillaHtmlBoleta(String correo, String nombre, String dni,
                                               String numeroSerie, String codigoVuelo,
                                               String origen, String destino,

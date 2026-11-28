@@ -11,11 +11,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import java.awt.*;
 
-/**
- * Diálogo interactivo para configuración del Servidor de Correo Electrónico (Gmail SMTP SSL).
- * Permite al usuario/evaluador ingresar sus credenciales oficiales o App Password
- * para envíos automatizados directos de Vouchers y Boletas Electrónicas a Gmail.
- */
+// Diálogo interactivo para configuración del Servidor de Correo Electrónico (Gmail SMTP SSL).
 public class DialogoConfiguracionCorreo extends JDialog {
 
     private static final long serialVersionUID = 1L;

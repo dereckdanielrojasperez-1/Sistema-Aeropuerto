@@ -2,10 +2,7 @@ package com.aeropuerto.estructuras.grafo;
 
 import java.util.List;
 
-/**
- * Encapsula la matriz de todos los pares de distancias mínimas calculadas
- * por el Algoritmo de Floyd-Warshall O(V^3). Permite consultas en O(1).
- */
+// Encapsula la matriz de todos los pares de distancias mínimas calculadas
 public class ResultadoFloydWarshall {
 
     private final List<String> codigosVertices;

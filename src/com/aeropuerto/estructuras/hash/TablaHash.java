@@ -55,9 +55,7 @@ public class TablaHash<K, V> {
         this.totalColisiones = 0;
     }
 
-    /**
-     * Función de dispersión Hash con difusión binaria y reducción por módulo primo.
-     */
+    // Función de dispersión Hash con difusión binaria y reducción por módulo primo.
     private int calcularIndice(K clave) {
         if (clave == null) return 0;
         int hashCalculado = clave.hashCode();
@@ -66,11 +64,7 @@ public class TablaHash<K, V> {
         return (indiceCubeta < 0) ? (indiceCubeta + capacidad) : indiceCubeta;
     }
 
-    /**
-     * Inserción en tiempo O(1) promedio.
-     * Si la clave ya existe, actualiza el valor asociado.
-     * Si el factor de carga supera 0.75, ejecuta rehashing dinámico.
-     */
+    // Inserción en tiempo O(1) promedio.
     public boolean insertar(K clave, V valor) {
         if (clave == null) return false;
 
@@ -109,9 +103,7 @@ public class TablaHash<K, V> {
         return true;
     }
 
-    /**
-     * Búsqueda en tiempo O(1) promedio.
-     */
+    // Búsqueda en tiempo O(1) promedio.
     public V buscar(K clave) {
         if (clave == null || tamano == 0) return null;
         int indiceCubeta = calcularIndice(clave);
@@ -130,9 +122,7 @@ public class TablaHash<K, V> {
         return buscar(clave) != null;
     }
 
-    /**
-     * Eliminación en tiempo O(1) promedio.
-     */
+    // Eliminación en tiempo O(1) promedio.
     public boolean eliminar(K clave) {
         if (clave == null || tamano == 0) return false;
         int indiceCubeta = calcularIndice(clave);
@@ -155,9 +145,7 @@ public class TablaHash<K, V> {
         return false;
     }
 
-    /**
-     * Rehashing dinámico: duplica la capacidad hacia un nuevo número primo y redistribuye las claves.
-     */
+    // Rehashing dinámico: duplica la capacidad hacia un nuevo número primo y redistribuye las claves.
     @SuppressWarnings("unchecked")
     private void redimensionarYRehashear() {
         int nuevaCapacidad = siguientePrimo(this.capacidad * 2);

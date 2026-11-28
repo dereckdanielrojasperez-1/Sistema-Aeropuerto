@@ -15,18 +15,7 @@ import com.aeropuerto.modelo.Vuelo;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Capa de Servicios y Fachada Arquitectónica del Aeropuerto (CORPAC).
- * Consolidación Integral para el Tercer Avance (Semana 15).
- * 
- * Centraliza la integración entre:
- * 1. Estructuras Lineales: Arreglos, Matrices, Listas Simples, Dobles, Circulares, Pila y Cola.
- * 2. Estructuras Jerárquicas No Lineales: Árbol Binario de Búsqueda (ABB) y Árbol AVL Auto-balanceado.
- * 3. Grafos y Redes de Conectividad: Dijkstra, Prim (MST), Kruskal (MST) y Floyd-Warshall.
- * 4. Tablas Hash: Indexación con dispersión O(1) y resolución de colisiones por encadenamiento.
- * 5. Montículo Binario (Min-Heap): Cola de prioridad para despacho aeroportuario.
- * 6. Algoritmos de Ordenamiento Avanzado: Quicksort, Mergesort y Heapsort con módulo de Benchmarking.
- */
+// Fachada central de servicios y estructuras de datos del aeropuerto
 public class ServicioAeropuerto {
 
     private static ServicioAeropuerto instancia;
@@ -46,6 +35,24 @@ public class ServicioAeropuerto {
         this.heapDespachoATC = new MonticuloBinario<>();
         this.modulosRegistrados = new ArrayList<>();
         inicializarRedRutasPeru();
+        registrarModuloOperativoBase();
+    }
+
+    private void registrarModuloOperativoBase() {
+        ModuloExtensible moduloAuditoria = new ModuloExtensible() {
+            private String estado = "Activo";
+            @Override public String obtenerNombre() { return "ModuloControlOperacional"; }
+            @Override public String obtenerDescripcion() { return "Validacion continua de integridad de estructuras TAD"; }
+            @Override public boolean inicializar() { estado = "Listo"; return true; }
+            @Override public Object ejecutarAccion(String comando, Object... parametros) {
+                if ("DIAGNOSTICO".equalsIgnoreCase(comando) && parametros.length > 0 && parametros[0] instanceof ControladorAeropuerto) {
+                    return ejecutarDiagnosticoIntegralTADs((ControladorAeropuerto) parametros[0]);
+                }
+                return "Estado operacional: " + estado;
+            }
+            @Override public String obtenerEstado() { return estado; }
+        };
+        registrarModulo(moduloAuditoria);
     }
 
     public static synchronized ServicioAeropuerto obtenerInstancia() {
@@ -55,9 +62,7 @@ public class ServicioAeropuerto {
         return instancia;
     }
 
-    /**
-     * Pre-carga la red de rutas del Perú en el Grafo (Hub central LIM Jorge Chávez).
-     */
+    // Pre-carga la red de rutas del Perú en el Grafo (Hub central LIM Jorge Chávez).
     private void inicializarRedRutasPeru() {
         // Vértices principales
         redRutas.agregarVertice("LIM", "Aeropuerto Internacional Jorge Chávez", "Lima");
@@ -81,9 +86,7 @@ public class ServicioAeropuerto {
         redRutas.agregarRutaBidireccional("AQP", "TCQ", 235.0, 150.0, 35);
     }
 
-    /**
-     * Sincroniza el Árbol Binario de Búsqueda y el Árbol AVL indexando los vuelos activos.
-     */
+    // Sincroniza el Árbol Binario de Búsqueda y el Árbol AVL indexando los vuelos activos.
     public void indexarVuelosEnArbol(Vuelo[] vuelos, int cantidad) {
         arbolVuelos.vaciar();
         arbolAVL.vaciar();
@@ -187,9 +190,7 @@ public class ServicioAeropuerto {
         return new ArrayList<>(modulosRegistrados);
     }
 
-    /**
-     * Verificación técnica de salud operativa de las 12 estructuras de datos y TADs.
-     */
+    // Verificación técnica de salud operativa de las 12 estructuras de datos y TADs.
     public String ejecutarDiagnosticoIntegralTADs(ControladorAeropuerto ctrl) {
         StringBuilder sb = new StringBuilder();
         int tadOk = 0;

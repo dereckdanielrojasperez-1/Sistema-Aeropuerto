@@ -156,9 +156,7 @@ public final class Theme {
         }
     }
 
-    // ==========================================
-    // GETTERS DINAMICOS DE LA PALETA SEGUN TEMA ACTIVO
-    // ==========================================
+    // Getters dinamicos de la paleta segun tema activo
     public static Color getBg() {
         return modoOscuro ? DARK_BG : LIGHT_BG;
     }
@@ -207,9 +205,7 @@ public final class Theme {
         return modoOscuro ? DARK_DANGER : LIGHT_DANGER;
     }
 
-    // ==========================================
-    // FONDOS SOFT PARA BADGES SEMANTICOS
-    // ==========================================
+    // Fondos soft para badges semanticos
     public static Color getInfoSoft() {
         return modoOscuro ? new Color(0x0D, 0x2D, 0x5E) : new Color(0xDD, 0xF4, 0xFF);
     }
@@ -226,9 +222,7 @@ public final class Theme {
         return modoOscuro ? new Color(0x3D, 0x14, 0x18) : new Color(0xFF, 0xEB, 0xE9);
     }
 
-    // ==========================================
-    // ACENTOS DINAMICOS POR ROL E IDENTIDAD
-    // ==========================================
+    // Acentos dinamicos por rol e identidad
     public static Color getAccentRolActivo() {
         return esRolAdmin() ? getAdminAccent() : getPasajeroAccent();
     }

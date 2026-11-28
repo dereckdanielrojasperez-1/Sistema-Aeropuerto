@@ -51,11 +51,7 @@ public class MonticuloBinario<T> {
         return elementos[0].prioridad;
     }
 
-    /**
-     * Inserción en tiempo O(log n).
-     * Coloca el nuevo elemento al final del arreglo y lo hace flotar (Sift-Up)
-     * hasta restaurar la propiedad de Min-Heap.
-     */
+    // Inserción en tiempo O(log n).
     public void insertar(T dato, int prioridad) {
         if (dato == null) return;
         asegurarCapacidad();
@@ -66,9 +62,7 @@ public class MonticuloBinario<T> {
         tamano++;
     }
 
-    /**
-     * Extracción de la raíz (mínimo en Min-Heap o máximo en Max-Heap) en tiempo O(log n).
-     */
+    // Extracción de la raíz (mínimo en Min-Heap o máximo en Max-Heap) en tiempo O(log n).
     private T extraerRaiz() {
         if (estaVacio()) return null;
 
@@ -107,9 +101,7 @@ public class MonticuloBinario<T> {
         return datoRetorno;
     }
 
-    /**
-     * Extracción del máximo en tiempo O(log n) cuando opera en modo Max-Heap.
-     */
+    // Extracción del máximo en tiempo O(log n) cuando opera en modo Max-Heap.
     public T extraerMaximo() {
         if (esMaxHeap) {
             return extraerRaiz();
@@ -140,10 +132,7 @@ public class MonticuloBinario<T> {
         return elementos[idxA].prioridad < elementos[idxB].prioridad;
     }
 
-    /**
-     * Operación Flotar (Sift-Up): Sube el nodo por el árbol según modo Min-Heap o Max-Heap.
-     * Complejidad O(log n).
-     */
+    // Operación Flotar (Sift-Up): Sube el nodo por el árbol según modo Min-Heap o Max-Heap.
     private void flotar(int indice) {
         int indiceActual = indice;
         while (indiceActual > 0) {
@@ -157,11 +146,7 @@ public class MonticuloBinario<T> {
         }
     }
 
-    /**
-     * Operación Hundir (Sift-Down): Desciende el nodo por el árbol comparándolo
-     * con sus hijos izquierdo y derecho según modo Min-Heap o Max-Heap.
-     * Complejidad O(log n).
-     */
+    // Operación Hundir (Sift-Down): Desciende el nodo por el árbol comparándolo
     private void hundir(int indice) {
         int indiceActual = indice;
         while (indiceActual * 2 + 1 < tamano) {

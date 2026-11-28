@@ -18,11 +18,7 @@ import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.geom.RoundRectangle2D;
 
-/**
- * Contenedor reutilizable de Vidrio Esmerilado (Glassmorphism) para CORPAC S.A.
- * Proporciona esquinas redondeadas, fondo translúcido con desenfoque simulado,
- * borde luminoso de 1px, línea de highlight superior y doble sombra suave por capas.
- */
+// Contenedor reutilizable de Vidrio Esmerilado (Glassmorphism) para CORPAC S.A.
 public class GlassPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
@@ -162,10 +158,7 @@ public class GlassPanel extends JPanel {
         super.paintChildren(g);
     }
 
-    /**
-     * Crea un apartado/sección temática de vidrio con encabezado estilizado y píldora distintiva.
-     * Ideal para organizar grupos de botones sin conflictos visuales.
-     */
+    // Crea un apartado/sección temática de vidrio con encabezado estilizado y píldora distintiva.
     public static GlassPanel crearApartado(String tituloSeccion, JComponent contenido) {
         return crearApartado(tituloSeccion, null, null, contenido);
     }

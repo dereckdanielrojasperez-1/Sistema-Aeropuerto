@@ -2,9 +2,7 @@ package com.aeropuerto.estructuras.grafo;
 
 import java.util.Objects;
 
-/**
- * Representa un Vértice o Nodo en la red aeroportuaria (Aeropuerto o Ciudad).
- */
+// Representa un Vértice o Nodo en la red aeroportuaria (Aeropuerto o Ciudad).
 public class Vertice {
 
     private String codigoIATA;

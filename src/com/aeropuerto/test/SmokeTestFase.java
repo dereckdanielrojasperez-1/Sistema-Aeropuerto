@@ -91,7 +91,17 @@ public class SmokeTestFase {
                 ventana.validate();
                 System.out.println("[OK 2.8] VentanaPrincipal redimensionada y validada a 1920x1080 (Full HD)");
 
-                // 8. Cierre limpio
+                // 8. Limpieza de datos temporales de prueba en memoria y MySQL
+                ctrl.eliminarEquipaje("MAL-TEST-1");
+                ctrl.eliminarEquipaje("MAL-TEST-2");
+                for (int idx = ctrl.obtenerContadorVuelos() - 1; idx >= 0; idx--) {
+                    Vuelo vItem = ctrl.obtenerVuelos()[idx];
+                    if (vItem != null && ("CP-9999".equals(vItem.obtenerCodigo()) || "EMERG-7700".equals(vItem.obtenerCodigo()))) {
+                        ctrl.eliminarVuelo(idx);
+                    }
+                }
+
+                // 9. Cierre limpio
                 ventana.dispose();
                 System.out.println("================================================================================");
                 System.out.println("   TODAS LAS PRUEBAS FUNCIONALES DE FASE 1 Y 2 APROBADAS EXITOSAMENTE");

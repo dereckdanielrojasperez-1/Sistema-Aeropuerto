@@ -39,10 +39,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         this.tamano = 0;
     }
 
-    /**
-     * Inserción Iterativa O(log n): Garantiza 0% riesgo de StackOverflowError.
-     * Si la clave ya existe, actualiza el valor asociado.
-     */
+    // Inserción Iterativa O(log n): Garantiza 0% riesgo de StackOverflowError.
     public boolean insertar(K clave, V valor) {
         if (clave == null) return false;
 
@@ -88,9 +85,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return true;
     }
 
-    /**
-     * Búsqueda Iterativa O(log n): Totalmente segura contra recursión profunda.
-     */
+    // Búsqueda Iterativa O(log n): Totalmente segura contra recursión profunda.
     public V buscar(K clave) {
         if (clave == null || this.raiz == null) return null;
 
@@ -115,11 +110,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return buscar(clave) != null;
     }
 
-    /**
-     * Recorrido In-Order Iterativo: Devuelve los elementos ordenados ascendentemente
-     * sin utilizar llamadas recursivas (cero riesgo de desbordamiento de pila).
-     * Utiliza la estructura nativa com.aeropuerto.estructuras.Pila.
-     */
+    // Recorrido In-Order Iterativo: Devuelve los elementos ordenados ascendentemente
     public List<V> recorridoInOrden() {
         List<V> resultado = new ArrayList<>(Math.max(10, tamano));
         if (estaVacio()) return resultado;
@@ -146,10 +137,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return resultado;
     }
 
-    /**
-     * Recorrido Pre-Order Iterativo: Raíz -> Izquierdo -> Derecho.
-     * Utiliza la estructura nativa com.aeropuerto.estructuras.Pila.
-     */
+    // Recorrido Pre-Order Iterativo: Raíz -> Izquierdo -> Derecho.
     public List<V> recorridoPreOrden() {
         List<V> resultado = new ArrayList<>(Math.max(10, tamano));
         if (estaVacio()) return resultado;
@@ -177,10 +165,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return resultado;
     }
 
-    /**
-     * Recorrido Post-Order Iterativo: Izquierdo -> Derecho -> Raíz.
-     * Implementado con dos pilas nativas para garantizar orden estricto sin recursión.
-     */
+    // Recorrido Post-Order Iterativo: Izquierdo -> Derecho -> Raíz.
     public List<V> recorridoPostOrden() {
         List<V> resultado = new ArrayList<>(Math.max(10, tamano));
         if (estaVacio()) return resultado;
@@ -215,9 +200,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return resultado;
     }
 
-    /**
-     * Recorrido por Niveles (Amplitud / BFS) utilizando la estructura com.aeropuerto.estructuras.Cola.
-     */
+    // Recorrido por Niveles (Amplitud / BFS) utilizando la estructura com.aeropuerto.estructuras.Cola.
     public List<V> recorridoPorNiveles() {
         List<V> resultado = new ArrayList<>(Math.max(10, tamano));
         if (estaVacio()) return resultado;
@@ -244,9 +227,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return resultado;
     }
 
-    /**
-     * Calcula la altura del árbol de forma iterativa utilizando Cola propia.
-     */
+    // Calcula la altura del árbol de forma iterativa utilizando Cola propia.
     public int obtenerAltura() {
         if (estaVacio()) return 0;
         Cola colaNiveles = new Cola();
@@ -268,9 +249,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return altura;
     }
 
-    /**
-     * Cuenta la cantidad de hojas (nodos terminales sin hijos).
-     */
+    // Cuenta la cantidad de hojas (nodos terminales sin hijos).
     public int contarHojas() {
         if (estaVacio()) return 0;
         Cola colaAuxiliar = new Cola();
@@ -289,9 +268,58 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return hojas;
     }
 
-    /**
-     * Obtiene el valor con la menor clave del árbol de forma iterativa.
-     */
+    // Eliminar nodo por clave (0, 1 o 2 hijos mediante sucesor inorden)
+    public boolean eliminar(K clave) {
+        if (clave == null || this.raiz == null) return false;
+
+        NodoArbol<K, V> padre = null;
+        NodoArbol<K, V> actual = this.raiz;
+        int iteraciones = 0;
+
+        while (actual != null && iteraciones < MAX_PROFUNDIDAD_SEGURA) {
+            int comp = clave.compareTo(actual.clave);
+            if (comp == 0) {
+                break;
+            }
+            padre = actual;
+            actual = (comp < 0) ? actual.izquierdo : actual.derecho;
+            iteraciones++;
+        }
+
+        if (actual == null) return false;
+
+        // Caso 1 y 2: nodo hoja o con un solo hijo
+        if (actual.izquierdo == null || actual.derecho == null) {
+            NodoArbol<K, V> reemplazo = (actual.izquierdo != null) ? actual.izquierdo : actual.derecho;
+            if (padre == null) {
+                this.raiz = reemplazo;
+            } else if (padre.izquierdo == actual) {
+                padre.izquierdo = reemplazo;
+            } else {
+                padre.derecho = reemplazo;
+            }
+        } else {
+            // Caso 3: dos hijos, buscar sucesor minimo del subarbol derecho
+            NodoArbol<K, V> padreSucesor = actual;
+            NodoArbol<K, V> sucesor = actual.derecho;
+            while (sucesor.izquierdo != null) {
+                padreSucesor = sucesor;
+                sucesor = sucesor.izquierdo;
+            }
+            actual.clave = sucesor.clave;
+            actual.valor = sucesor.valor;
+            if (padreSucesor.izquierdo == sucesor) {
+                padreSucesor.izquierdo = sucesor.derecho;
+            } else {
+                padreSucesor.derecho = sucesor.derecho;
+            }
+        }
+
+        this.tamano--;
+        return true;
+    }
+
+    // Obtener nodo con menor clave
     public V obtenerMinimo() {
         if (estaVacio()) return null;
         NodoArbol<K, V> nodoActual = this.raiz;
@@ -301,9 +329,7 @@ public class ArbolBinarioBusqueda<K extends Comparable<K>, V> {
         return nodoActual.valor;
     }
 
-    /**
-     * Obtiene el valor con la mayor clave del árbol de forma iterativa.
-     */
+    // Obtiene el valor con la mayor clave del árbol de forma iterativa.
     public V obtenerMaximo() {
         if (estaVacio()) return null;
         NodoArbol<K, V> nodoActual = this.raiz;

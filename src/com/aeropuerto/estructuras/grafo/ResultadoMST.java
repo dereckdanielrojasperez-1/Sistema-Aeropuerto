@@ -3,10 +3,7 @@ package com.aeropuerto.estructuras.grafo;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Resultado del Árbol de Expansión Mínima (MST - Minimum Spanning Tree).
- * Utilizado por los algoritmos de Prim y Kruskal para la red troncal de CORPAC.
- */
+// Resultado del Árbol de Expansión Mínima (MST - Minimum Spanning Tree).
 public class ResultadoMST {
 
     private final String algoritmo;

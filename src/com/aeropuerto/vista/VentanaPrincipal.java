@@ -2632,7 +2632,7 @@ public class VentanaPrincipal extends JFrame {
             actualizarMetricasSQLTab();
         });
 
-        JButton btnCargarPuertasAdmin = new JButton("Cargar 5 Puertas Estándar");
+        JButton btnCargarPuertasAdmin = new JButton("Cargar 20 Puertas Estándar");
         estilizarBotonAccion(btnCargarPuertasAdmin, new Color(24, 34, 50), textoBlanco);
         btnCargarPuertasAdmin.setFont(new Font("Segoe UI", Font.BOLD, 11));
         btnCargarPuertasAdmin.setMargin(new Insets(4, 10, 4, 10));
@@ -2642,8 +2642,8 @@ public class VentanaPrincipal extends JFrame {
             actualizarVistaPuertas();
             actualizarMetricasDashboard();
             actualizarMetricasSQLTab();
-            log("[PUERTAS] 5 puertas de embarque estándar inicializadas en Lista Circular y MySQL.");
-            JOptionPane.showMessageDialog(this, "5 puertas estándar cargadas (Puerta 01 a Puerta 05).", "Puertas de Embarque", JOptionPane.INFORMATION_MESSAGE);
+            log("[PUERTAS] 20 puertas de embarque estándar inicializadas en Lista Circular y MySQL.");
+            JOptionPane.showMessageDialog(this, "20 puertas estándar cargadas (Puerta 01 a Puerta 20).", "Puertas de Embarque", JOptionPane.INFORMATION_MESSAGE);
         });
 
         JButton btnCargarDemo = new JButton("Cargar Datos de Demostración");
@@ -3013,10 +3013,8 @@ public class VentanaPrincipal extends JFrame {
                 toastTimer.start();
             } catch (Exception ignored) {}
         });
-    }
-
-
-
+    }
+
     private void accionReprogramarHorarioVuelo() {
         Vuelo vAct = controlador.obtenerVueloActivo();
         if (vAct == null) {
@@ -4309,9 +4307,8 @@ public class VentanaPrincipal extends JFrame {
         scrollBoleto.setOpaque(false);
         scrollBoleto.getViewport().setOpaque(false);
         scrollBoleto.getVerticalScrollBar().setUnitIncrement(16);
-        this.panelPasajeroPaseAbordar.add(scrollBoleto, BorderLayout.CENTER);
-
-
+        this.panelPasajeroPaseAbordar.add(scrollBoleto, BorderLayout.CENTER);
+
         this.btnVolverEquipajePase = new JButton("<- Modificar Equipaje");
         this.btnVolverEquipajePase.setFont(FontManager.getIBMPlexSans(Font.PLAIN, 11f));
         this.btnVolverEquipajePase.setBackground(Theme.getElevated());
@@ -6273,14 +6270,14 @@ public class VentanaPrincipal extends JFrame {
 
     private void accionCompararArreglosVuelos() {
         String reporte = controlador.compararArreglosVuelos();
-        log("[ARREGLO VUELOS] Comparación de arreglos unidimensionales ejecutada exitosamente.");
-        mostrarDialogoTextoLargo("Comparación de Arreglos Vuelo[] (Unidad 1)", reporte, 680, 420);
+        log("[ARREGLO VUELOS] Comparación de arreglos de vuelos ejecutada exitosamente.");
+        mostrarDialogoTextoLargo("Comparación de Arreglos de Vuelos", reporte, 680, 420);
     }
 
     private void accionFusionarArreglosVuelos() {
         String reporte = controlador.fusionarArreglosVuelos();
-        log("[ARREGLO VUELOS] Fusión de itinerarios y creación de nuevo arreglo continuo ejecutada con éxito.");
-        mostrarDialogoTextoLargo("Fusión de Arreglos Vuelo[] (Unidad 1)", reporte, 680, 420);
+        log("[ARREGLO VUELOS] Fusión de itinerarios ejecutada con éxito.");
+        mostrarDialogoTextoLargo("Fusión de Arreglos de Vuelos", reporte, 680, 420);
     }
 
     // Eventos de Cabina y Pase de Abordar
@@ -6553,9 +6550,8 @@ public class VentanaPrincipal extends JFrame {
             Avion avion = controlador.obtenerAvion();
             JOptionPane.showMessageDialog(this, avion.obtenerFichaTecnica(), "Ficha Técnica Airbus A320neo", JOptionPane.INFORMATION_MESSAGE);
         }
-    }
-
-
+    }
+
     public void accionOptimizarRedTroncal() {
         try {
             ResultadoMST mst = controlador.calcularMSTKruskal();

@@ -70,14 +70,7 @@ public class ArbolAVL<K extends Comparable<K>, V> {
 
     // ROTACIONES CANÓNICAS DEL ÁRBOL AVL
 
-    /**
-     * Rotación Simple a la Derecha (RSD / LL - Left-Left).
-     * Explicación Pedagógica:
-     * Ocurre cuando se inserta un elemento en el subárbol izquierdo del hijo izquierdo.
-     * El subárbol izquierdo tiene mayor altura (FE < -1) y su hijo izquierdo está cargado (FE <= 0).
-     * Solución: Se rota el 'nodoDesbalanceado' hacia la derecha; su 'hijoIzquierdo' asciende
-     * como nueva raíz y el subárbol derecho de este pasa a ser el hijo izquierdo del nodo original.
-     */
+    // Rotación Simple a la Derecha (RSD / LL - Left-Left).
     private NodoArbol<K, V> rotacionDerecha(NodoArbol<K, V> nodoDesbalanceado) {
         NodoArbol<K, V> nuevaRaizSubarbol = nodoDesbalanceado.izquierdo;
         NodoArbol<K, V> subarbolIntermedio = nuevaRaizSubarbol.derecho;
@@ -97,14 +90,7 @@ public class ArbolAVL<K extends Comparable<K>, V> {
         return nuevaRaizSubarbol;
     }
 
-    /**
-     * Rotación Simple a la Izquierda (RSI / RR - Right-Right).
-     * Explicación Pedagógica:
-     * Ocurre cuando se inserta un elemento en el subárbol derecho del hijo derecho.
-     * El subárbol derecho tiene mayor altura (FE > 1) y su hijo derecho está cargado (FE >= 0).
-     * Solución: Se rota el 'nodoDesbalanceado' hacia la izquierda; su 'hijoDerecho' asciende
-     * como nueva raíz y el subárbol izquierdo de este pasa a ser el hijo derecho del nodo original.
-     */
+    // Rotación Simple a la Izquierda (RSI / RR - Right-Right).
     private NodoArbol<K, V> rotacionIzquierda(NodoArbol<K, V> nodoDesbalanceado) {
         NodoArbol<K, V> nuevaRaizSubarbol = nodoDesbalanceado.derecho;
         NodoArbol<K, V> subarbolIntermedio = nuevaRaizSubarbol.izquierdo;
@@ -124,39 +110,21 @@ public class ArbolAVL<K extends Comparable<K>, V> {
         return nuevaRaizSubarbol;
     }
 
-    /**
-     * Rotación Doble Izquierda-Derecha (RDID / LR - Left-Right).
-     * Explicación Pedagógica:
-     * Ocurre cuando se inserta en el subárbol derecho del hijo izquierdo (forma de 'zigzag').
-     * Genera un desbalance con FE(nodo) < -1 pero con FE(hijoIzquierdo) > 0.
-     * Solución:
-     *   Paso 1: Rotación simple izquierda sobre el 'hijoIzquierdo' (alinea el desbalance a LL).
-     *   Paso 2: Rotación simple derecha sobre el 'nodoDesbalanceado' para restaurar el balance.
-     */
+    // Rotación Doble Izquierda-Derecha (RDID / LR - Left-Right).
     private NodoArbol<K, V> rotacionIzquierdaDerecha(NodoArbol<K, V> nodoDesbalanceado) {
         registroRotaciones.add(String.format("[ROTACIÓN RDID / LR - Paso 1] Pre-rotación izquierda en hijo '%s'", nodoDesbalanceado.izquierdo.clave));
         nodoDesbalanceado.izquierdo = rotacionIzquierda(nodoDesbalanceado.izquierdo);
         return rotacionDerecha(nodoDesbalanceado);
     }
 
-    /**
-     * Rotación Doble Derecha-Izquierda (RDDI / RL - Right-Left).
-     * Explicación Pedagógica:
-     * Ocurre cuando se inserta en el subárbol izquierdo del hijo derecho (forma de 'zigzag').
-     * Genera un desbalance con FE(nodo) > 1 pero con FE(hijoDerecho) < 0.
-     * Solución:
-     *   Paso 1: Rotación simple derecha sobre el 'hijoDerecho' (alinea el desbalance a RR).
-     *   Paso 2: Rotación simple izquierda sobre el 'nodoDesbalanceado' para restaurar el balance.
-     */
+    // Rotación Doble Derecha-Izquierda (RDDI / RL - Right-Left).
     private NodoArbol<K, V> rotacionDerechaIzquierda(NodoArbol<K, V> nodoDesbalanceado) {
         registroRotaciones.add(String.format("[ROTACIÓN RDDI / RL - Paso 1] Pre-rotación derecha en hijo '%s'", nodoDesbalanceado.derecho.clave));
         nodoDesbalanceado.derecho = rotacionDerecha(nodoDesbalanceado.derecho);
         return rotacionIzquierda(nodoDesbalanceado);
     }
 
-    /**
-     * Balancea un nodo aplicando las rotaciones necesarias si |FE| > 1.
-     */
+    // Balancea un nodo aplicando las rotaciones necesarias si |FE| > 1.
     private NodoArbol<K, V> balancear(NodoArbol<K, V> nodo) {
         if (nodo == null) return null;
 
@@ -325,10 +293,7 @@ public class ArbolAVL<K extends Comparable<K>, V> {
         }
     }
 
-    /**
-     * Recorrido por Niveles (BFS - Amplitud) utilizando la estructura propia com.aeropuerto.estructuras.Cola.
-     * Complejidad O(n).
-     */
+    // Recorrido por Niveles (BFS - Amplitud) utilizando la estructura propia com.aeropuerto.estructuras...
     public List<V> recorridoPorNiveles() {
         List<V> resultado = new ArrayList<>();
         if (estaVacio()) return resultado;
@@ -351,9 +316,7 @@ public class ArbolAVL<K extends Comparable<K>, V> {
         return altura(this.raiz);
     }
 
-    /**
-     * Valida si el árbol cumple estrictamente con el invariante de balance AVL: |FE| <= 1 en todos los nodos.
-     */
+    // Valida si el árbol cumple estrictamente con el invariante de balance AVL: |FE| <= 1 en todos los...
     public boolean esAVLBalanceado() {
         return verificarBalanceAVL(this.raiz);
     }

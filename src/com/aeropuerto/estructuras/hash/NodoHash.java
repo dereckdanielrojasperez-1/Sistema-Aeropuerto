@@ -1,12 +1,6 @@
 package com.aeropuerto.estructuras.hash;
 
-/**
- * Nodo de enlace para la resolución de colisiones por Encadenamiento Separado
- * (Separate Chaining) en la Tabla Hash.
- *
- * @param <K> Tipo de la clave
- * @param <V> Tipo del valor asociado
- */
+// Nodo de enlace para la resolución de colisiones por Encadenamiento Separado
 public class NodoHash<K, V> {
 
     public K clave;

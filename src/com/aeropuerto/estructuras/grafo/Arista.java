@@ -1,8 +1,6 @@
 package com.aeropuerto.estructuras.grafo;
 
-/**
- * Representa una Arista o Conexión aérea dirigida/ponderada entre dos aeropuertos.
- */
+// Representa una Arista o Conexión aérea dirigida/ponderada entre dos aeropuertos.
 public class Arista {
 
     private Vertice origen;
