@@ -85,9 +85,9 @@ public class ConexionBD {
             pb.redirectError(ProcessBuilder.Redirect.DISCARD);
             pb.start();
 
-            for (int i = 0; i < 20; i++) {
-                Thread.sleep(200);
-                if (esPuertoAccesible(HOST, 3306, 100)) {
+            for (int i = 0; i < 40; i++) {
+                Thread.sleep(250);
+                if (esPuertoAccesible(HOST, 3306, 150)) {
                     break;
                 }
             }

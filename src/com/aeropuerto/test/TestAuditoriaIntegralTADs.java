@@ -58,7 +58,11 @@ public class TestAuditoriaIntegralTADs {
         System.out.println("\n--------------------------------------------------------------------------------");
         System.out.println("RESUMEN DE PRUEBAS: " + pruebasExitosas + " de " + pruebasTotales + " pruebas superadas exitosamente (" +
                 String.format("%.1f", (pruebasExitosas * 100.0 / pruebasTotales)) + "%).");
-        System.out.println("ESTADO FINAL: VERIFICACIÓN TÉCNICA APROBADA (CERO FALLOS).");
+        if (pruebasExitosas == pruebasTotales) {
+            System.out.println("ESTADO FINAL: VERIFICACIÓN TÉCNICA APROBADA (CERO FALLOS).");
+        } else {
+            System.out.println("ESTADO FINAL: OBSERVACIONES DETECTADAS (" + (pruebasTotales - pruebasExitosas) + " fallos).");
+        }
         System.out.println("================================================================================");
 
         if (pruebasExitosas != pruebasTotales) {
