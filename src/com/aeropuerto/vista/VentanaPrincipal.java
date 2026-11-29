@@ -2207,18 +2207,18 @@ public class VentanaPrincipal extends JFrame {
         btnAsignarVueloPuerta.setEnabled(false);
         btnAsignarVueloPuerta.addActionListener(e -> accionAsignarVueloAPuerta());
 
-        JButton btnCargarPuertas = new JButton("Cargar 5 Puertas Estándar");
+        JButton btnCargarPuertas = new JButton("Cargar 20 Puertas Estándar");
         estilizarBotonAccion(btnCargarPuertas, new Color(24, 34, 50), azulCyan);
         btnCargarPuertas.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-        btnCargarPuertas.setToolTipText("Inicialización O(1) de lista circular con 5 puertas estándar");
+        btnCargarPuertas.setToolTipText("Inicialización O(1) de lista circular con 20 puertas estándar");
         btnCargarPuertas.addActionListener(e -> {
             controlador.cargarPuertasEstandar();
             this.listaPuertas = controlador.obtenerListaPuertas();
             actualizarVistaPuertas();
             actualizarMetricasDashboard();
             actualizarMetricasSQLTab();
-            log("[PUERTAS] 5 puertas de embarque estándar inicializadas en Lista Circular.");
-            JOptionPane.showMessageDialog(this, "5 puertas estándar cargadas (Puerta 01 a Puerta 05).", "Puertas de Embarque", JOptionPane.INFORMATION_MESSAGE);
+            log("[PUERTAS] 20 puertas de embarque estándar inicializadas en Lista Circular y PostgreSQL.");
+            JOptionPane.showMessageDialog(this, "20 puertas estándar cargadas (Puerta 01 a Puerta 20).", "Puertas de Embarque", JOptionPane.INFORMATION_MESSAGE);
         });
 
         // Apartados de GlassPanel para Rotación y Asignación - Botones en columna vertical
@@ -2490,7 +2490,7 @@ public class VentanaPrincipal extends JFrame {
         panelVisualGates.repaint();
     }
 
-    // Modulo 4: Control de Acceso y MySQL
+    // Modulo 4: Control de Acceso y PostgreSQL 18
     private JPanel crearPanelModuloAdministracion() {
         JPanel panelAdmin = new JPanel(new BorderLayout(12, 12));
         panelAdmin.setBackground(fondoGris);
@@ -2549,13 +2549,13 @@ public class VentanaPrincipal extends JFrame {
 
         panelAdmin.add(panelSesion, BorderLayout.NORTH);
 
-        // Subpanel Central: Monitoreo de MySQL y Conteo en Tiempo Real
+        // Subpanel Central: Monitoreo de PostgreSQL 18 y Conteo en Tiempo Real
         JPanel panelCentro = new JPanel(new BorderLayout(0, 12));
         panelCentro.setOpaque(false);
 
         JPanel panelEstadoServidor = new JPanel(new BorderLayout());
         panelEstadoServidor.setBackground(fondoTarjeta);
-        panelEstadoServidor.setBorder(crearBordeTituloDark("Servidor de Base de Datos MySQL (localhost:3306 / aeropuerto_db)"));
+        panelEstadoServidor.setBorder(crearBordeTituloDark("Servidor de Base de Datos PostgreSQL 18 (localhost:5432 / aeropuerto_db)"));
 
         lblSqlEstadoServidor = new JLabel("Estado: Verificando conexión...");
         lblSqlEstadoServidor.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -2598,7 +2598,7 @@ public class VentanaPrincipal extends JFrame {
         JPanel filaAdmin3 = new JPanel(new GridLayout(0, 1, 0, 4));
         filaAdmin3.setOpaque(false);
 
-        JButton btnProbarMySQL = new JButton("Probar Conexión MySQL");
+        JButton btnProbarMySQL = new JButton("Probar Conexión PostgreSQL");
         estilizarBotonAccion(btnProbarMySQL, new Color(24, 34, 50), azulCyan);
         btnProbarMySQL.setFont(new Font("Segoe UI", Font.BOLD, 11));
         btnProbarMySQL.setMargin(new Insets(4, 10, 4, 10));
@@ -2607,23 +2607,23 @@ public class VentanaPrincipal extends JFrame {
             actualizarEstadoMySQL();
             actualizarMetricasSQLTab();
             if (ok) {
-                JOptionPane.showMessageDialog(this, "Conexión exitosa a MySQL (localhost:3306 / aeropuerto_db).", "Conexión MySQL", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Conexión exitosa a PostgreSQL 18 (localhost:5432 / aeropuerto_db).", "Conexión PostgreSQL", JOptionPane.INFORMATION_MESSAGE);
             } else {
-                JOptionPane.showMessageDialog(this, "No se pudo conectar a MySQL. Verifique que el servicio esté iniciado.", "Sin Conexión", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "No se pudo conectar a PostgreSQL 18. Verifique que el servicio esté iniciado.", "Sin Conexión", JOptionPane.WARNING_MESSAGE);
             }
         });
 
-        this.btnSincronizarTodo = new JButton("Sincronizar Todo a MySQL");
+        this.btnSincronizarTodo = new JButton("Sincronizar Todo a PostgreSQL");
         this.btnSincronizarTodo.setFont(new Font("Segoe UI", Font.BOLD, 11));
         this.btnSincronizarTodo.setMargin(new Insets(4, 10, 4, 10));
         estilizarBotonAccion(this.btnSincronizarTodo, azulAccion, new Color(15, 20, 29));
         this.btnSincronizarTodo.addActionListener(e -> {
-            if (!verificarPermisoAdmin("Sincronizar a MySQL")) return;
+            if (!verificarPermisoAdmin("Sincronizar a PostgreSQL")) return;
             accionSincronizarMySQL();
             actualizarMetricasSQLTab();
         });
 
-        this.btnRecargarTodo = new JButton("Recargar Todo desde MySQL");
+        this.btnRecargarTodo = new JButton("Recargar Todo desde PostgreSQL");
         estilizarBotonAccion(this.btnRecargarTodo, new Color(24, 34, 50), textoBlanco);
         this.btnRecargarTodo.setFont(new Font("Segoe UI", Font.BOLD, 11));
         this.btnRecargarTodo.setMargin(new Insets(4, 10, 4, 10));
@@ -2642,7 +2642,7 @@ public class VentanaPrincipal extends JFrame {
             actualizarVistaPuertas();
             actualizarMetricasDashboard();
             actualizarMetricasSQLTab();
-            log("[PUERTAS] 20 puertas de embarque estándar inicializadas en Lista Circular y MySQL.");
+            log("[PUERTAS] 20 puertas de embarque estándar inicializadas en Lista Circular y PostgreSQL.");
             JOptionPane.showMessageDialog(this, "20 puertas estándar cargadas (Puerta 01 a Puerta 20).", "Puertas de Embarque", JOptionPane.INFORMATION_MESSAGE);
         });
 
@@ -2674,7 +2674,7 @@ public class VentanaPrincipal extends JFrame {
 
         filaAdmin3.add(btnOptimizarRed);
 
-        GlassPanel cardPersistencia = GlassPanel.crearApartado("Persistencia MySQL", "Sincronizacion y Recarga", azulAccion, filaAdmin1);
+        GlassPanel cardPersistencia = GlassPanel.crearApartado("Persistencia PostgreSQL", "Sincronizacion y Recarga", azulAccion, filaAdmin1);
         GlassPanel cardMantenimiento = GlassPanel.crearApartado("Inicializacion y Datos", "Carga demo y mantenimiento", doradoAlerta, filaAdmin2);
         GlassPanel cardDiagnostico = GlassPanel.crearApartado("Optimización de Rutas", "Red Troncal de Grafo Kruskal", new Color(52, 211, 153), filaAdmin3);
 
@@ -5503,7 +5503,7 @@ public class VentanaPrincipal extends JFrame {
                 timerToast.setRepeats(false);
                 timerToast.start();
             }
-            // Sincronizar en tabla pasajeros de MySQL en segundo plano (cero cuello de botella)
+            // Sincronizar en tabla pasajeros de PostgreSQL en segundo plano
             if (ConexionBD.estaConectado()) {
                 final String fDni = dni;
                 final String fNom = nombre;
@@ -5516,7 +5516,7 @@ public class VentanaPrincipal extends JFrame {
                         if (con != null) {
                             try (java.sql.PreparedStatement ps = con.prepareStatement(
                                 "INSERT INTO pasajeros (dni, nombre, clase, codigo_vuelo, asiento_fila, asiento_columna) VALUES (?, ?, ?, ?, ?, ?) " +
-                                "ON DUPLICATE KEY UPDATE nombre=VALUES(nombre), clase=VALUES(clase), codigo_vuelo=VALUES(codigo_vuelo), asiento_fila=VALUES(asiento_fila), asiento_columna=VALUES(asiento_columna)")) {
+                                "ON CONFLICT (dni) DO UPDATE SET nombre=EXCLUDED.nombre, clase=EXCLUDED.clase, codigo_vuelo=EXCLUDED.codigo_vuelo, asiento_fila=EXCLUDED.asiento_fila, asiento_columna=EXCLUDED.asiento_columna")) {
                                 ps.setString(1, fDni);
                                 ps.setString(2, fNom);
                                 ps.setString(3, fClase);
@@ -5851,7 +5851,7 @@ public class VentanaPrincipal extends JFrame {
         int confirm = JOptionPane.showConfirmDialog(this,
                 "¿Está seguro de vaciar completamente todas las estructuras de datos?\n" +
                 "Esto dejará el catálogo de vuelos, cabina, equipaje, rutas y puertas en 0 registros\n" +
-                "tanto en memoria RAM como en las tablas operativas de MySQL.",
+                "tanto en memoria RAM como en las tablas operativas de PostgreSQL.",
                 "Confirmar Vacío Total", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (confirm == JOptionPane.YES_OPTION) {
             controlador.vaciarTodo(true);
@@ -5877,7 +5877,7 @@ public class VentanaPrincipal extends JFrame {
             }
             limpiarCamposVuelo();
 
-            log("[SISTEMA] Vaciado total completado. Estructuras y MySQL limpias (0 registros).");
+            log("[SISTEMA] Vaciado total completado. Estructuras y PostgreSQL limpias (0 registros).");
             JOptionPane.showMessageDialog(this, "Todas las estructuras y tablas han sido vaciadas con éxito.\nEl sistema se encuentra 100% limpio listo para ingresar datos.", "Reinicio Completo", JOptionPane.INFORMATION_MESSAGE);
         }
     }
@@ -5907,14 +5907,14 @@ public class VentanaPrincipal extends JFrame {
         }
 
         log("[SISTEMA] Datos de prueba cargados en Arreglos, Matriz, Lista Simple, Doble y Circular.");
-        JOptionPane.showMessageDialog(this, "Datos de prueba cargados con éxito en memoria y MySQL.", "Datos de Demostración", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Datos de prueba cargados con éxito en memoria y PostgreSQL.", "Datos de Demostración", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void actualizarMetricasSQLTab() {
         if (lblSqlEstadoServidor == null) return;
         boolean conectado = ConexionBD.estaConectado();
         if (conectado) {
-            lblSqlEstadoServidor.setText("MySQL: CONECTADO | Servicio activo en localhost:3306 (aeropuerto_db)");
+            lblSqlEstadoServidor.setText("PostgreSQL 18: CONECTADO | Servicio activo en localhost:5432 (aeropuerto_db)");
             lblSqlEstadoServidor.setForeground(verdeLibre);
             int[] c = controlador.obtenerConteoRegistrosBD();
             if (lblSqlVuelos != null) lblSqlVuelos.setText(c[0] + " vuelos en BD");
@@ -5926,7 +5926,7 @@ public class VentanaPrincipal extends JFrame {
             if (lblSqlAeropuertos != null) lblSqlAeropuertos.setText(c[6] + " aeropuertos en BD");
             if (lblSqlSupervisores != null) lblSqlSupervisores.setText(c[7] + " supervisores en BD");
         } else {
-            lblSqlEstadoServidor.setText("Modo Local RAM: MySQL no disponible en localhost:3306");
+            lblSqlEstadoServidor.setText("Modo Local RAM: PostgreSQL 18 no disponible en localhost:5432");
             lblSqlEstadoServidor.setForeground(new Color(220, 100, 0));
             if (lblSqlVuelos != null) lblSqlVuelos.setText(controlador.obtenerContadorVuelos() + " en memoria");
             if (lblSqlAsientos != null) {
@@ -6095,7 +6095,7 @@ public class VentanaPrincipal extends JFrame {
             Vuelo vAct = new Vuelo(codigo, origen, destino, fecha, salida, llegada, duracion, precio, clase);
             boolean exito = controlador.actualizarVuelo(filaSel, vAct);
             if (exito) {
-                log("Vuelo en índice [" + filaSel + "] actualizado en Arreglo y MySQL.");
+                log("Vuelo en índice [" + filaSel + "] actualizado en Arreglo y PostgreSQL.");
                 actualizarTablaVuelos();
                 actualizarEtiquetaVueloActivo();
                 actualizarMetricasDashboard();
@@ -6467,7 +6467,7 @@ public class VentanaPrincipal extends JFrame {
                     "- Asiento liberado: " + accion.obtenerEtiquetaAsiento() + " [Fila " + accion.obtenerFila() + ", Col " + accion.obtenerColumna() + "]\n" +
                     "- DNI del Pasajero: " + accion.obtenerDniPasajero() + "\n" +
                     "- Registro original: " + accion.obtenerHoraAccion() + "\n\n" +
-                    "El asiento ha retornado al estado LIBRE tanto en memoria RAM como en MySQL.",
+                    "El asiento ha retornado al estado LIBRE tanto en memoria RAM como en PostgreSQL.",
                     "Deshacer Reserva", JOptionPane.INFORMATION_MESSAGE);
         } else {
             JOptionPane.showMessageDialog(this,
@@ -7291,7 +7291,7 @@ public class VentanaPrincipal extends JFrame {
             actualizarContadorMaletas();
             actualizarMetricasDashboard();
             actualizarMetricasSQLTab();
-            txtResultadoEquipaje.setText("Maleta registrada en Lista Simple y MySQL:\n" + nuevoEquipaje.toString() + "\n\nREPRESENTACIÓN DE NODOS EN MEMORIA:\n" + listaEquipaje.obtenerRepresentacionNodal());
+            txtResultadoEquipaje.setText("Maleta registrada en Lista Simple y PostgreSQL:\n" + nuevoEquipaje.toString() + "\n\nREPRESENTACIÓN DE NODOS EN MEMORIA:\n" + listaEquipaje.obtenerRepresentacionNodal());
             log("[EQUIPAJE] Maleta " + id + " (DNI " + dni + ", " + peso + " kg) registrada en Lista Simple.");
             JOptionPane.showMessageDialog(this, "Maleta registrada con éxito.", "Gestión de Equipaje", JOptionPane.INFORMATION_MESSAGE);
         }
@@ -7348,7 +7348,7 @@ public class VentanaPrincipal extends JFrame {
             actualizarContadorMaletas();
             actualizarMetricasDashboard();
             actualizarMetricasSQLTab();
-            txtResultadoEquipaje.setText("Maleta con ID " + id + " eliminada de Lista Simple y MySQL.\n\n" + listaEquipaje.obtenerRepresentacionNodal());
+            txtResultadoEquipaje.setText("Maleta con ID " + id + " eliminada de Lista Simple y PostgreSQL.\n\n" + listaEquipaje.obtenerRepresentacionNodal());
             log("[EQUIPAJE] Maleta " + id + " eliminada con reconexión de punteros simples.");
             JOptionPane.showMessageDialog(this, "Maleta eliminada correctamente.", "Gestión de Equipaje", JOptionPane.INFORMATION_MESSAGE);
         } else {
@@ -7379,7 +7379,7 @@ public class VentanaPrincipal extends JFrame {
                 actualizarMetricasSQLTab();
                 actualizarMedidorPeso(nuevoPeso);
                 Equipaje act = listaEquipaje.buscarMaleta(id);
-                txtResultadoEquipaje.setText("Maleta actualizada en Lista Simple y MySQL:\n" + (act != null ? act.toString() : id));
+                txtResultadoEquipaje.setText("Maleta actualizada en Lista Simple y PostgreSQL:\n" + (act != null ? act.toString() : id));
                 log("[EQUIPAJE] Maleta " + id + " actualizada (Peso: " + nuevoPeso + " kg, Tipo: " + nuevoTipo + ").");
                 JOptionPane.showMessageDialog(this, "Maleta actualizada con éxito.", "Gestión de Equipaje", JOptionPane.INFORMATION_MESSAGE);
             } else {
@@ -7454,7 +7454,7 @@ public class VentanaPrincipal extends JFrame {
                 actualizarNavegadorRutas();
                 actualizarMetricasDashboard();
                 actualizarMetricasSQLTab();
-                txtResultadoRutas.setText("Ruta agregada en Lista Doble y MySQL:\n" + nuevaRuta.toString());
+                txtResultadoRutas.setText("Ruta agregada en Lista Doble y PostgreSQL:\n" + nuevaRuta.toString());
                 log("[RUTAS] Ruta " + id + " (" + origen + " -> " + destino + ", " + distancia + " km) registrada.");
                 JOptionPane.showMessageDialog(this, "Ruta registrada con éxito.", "Gestión de Rutas", JOptionPane.INFORMATION_MESSAGE);
             }
@@ -7495,7 +7495,7 @@ public class VentanaPrincipal extends JFrame {
             actualizarMetricasDashboard();
             actualizarMetricasSQLTab();
             txtResultadoRutas.setText("Ruta " + id + " eliminada con reconexión de enlaces anterior y siguiente.");
-            log("[RUTAS] Ruta " + id + " eliminada de Lista Doble y MySQL.");
+            log("[RUTAS] Ruta " + id + " eliminada de Lista Doble y PostgreSQL.");
             JOptionPane.showMessageDialog(this, "Ruta eliminada con éxito.", "Gestión de Rutas", JOptionPane.INFORMATION_MESSAGE);
         } else {
             mostrarErrorRuta("No se encontró la ruta con ID " + id);
@@ -7521,7 +7521,7 @@ public class VentanaPrincipal extends JFrame {
                 actualizarNavegadorRutas();
                 actualizarMetricasDashboard();
                 actualizarMetricasSQLTab();
-                txtResultadoRutas.setText("Ruta actualizada en Lista Doble y MySQL:\n" + rNueva.toString());
+                txtResultadoRutas.setText("Ruta actualizada en Lista Doble y PostgreSQL:\n" + rNueva.toString());
                 log("[RUTAS] Ruta " + id + " actualizada.");
                 JOptionPane.showMessageDialog(this, "Ruta actualizada correctamente.", "Gestión de Rutas", JOptionPane.INFORMATION_MESSAGE);
             } else {
@@ -7715,15 +7715,15 @@ public class VentanaPrincipal extends JFrame {
             protected void done() {
                 try {
                     String resultado = get();
-                    log("[MYSQL] " + resultado);
+                    log("[POSTGRES] " + resultado);
                     actualizarEstadoMySQL();
                     actualizarMetricasSQLTab();
-                    JOptionPane.showMessageDialog(VentanaPrincipal.this, resultado, "Sincronización MySQL", JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(VentanaPrincipal.this, resultado, "Sincronización PostgreSQL", JOptionPane.INFORMATION_MESSAGE);
                 } catch (Exception ex) {
-                    log("[MYSQL ERROR] " + ex.getMessage());
+                    log("[POSTGRES ERROR] " + ex.getMessage());
                 } finally {
                     btnSincronizarTodo.setEnabled(true);
-                    btnSincronizarTodo.setText("Sincronizar Todo a MySQL");
+                    btnSincronizarTodo.setText("Sincronizar Todo a PostgreSQL");
                 }
             }
         };
@@ -7759,13 +7759,13 @@ public class VentanaPrincipal extends JFrame {
                     if (panelRadarSmartAirport != null) {
                         panelRadarSmartAirport.refrescarDatos();
                     }
-                    log("[MYSQL] Datos sincronizados y recargados desde MySQL en tiempo real.");
-                    JOptionPane.showMessageDialog(VentanaPrincipal.this, "Datos cargados desde MySQL con éxito.", "Lectura de MySQL", JOptionPane.INFORMATION_MESSAGE);
+                    log("[POSTGRES] Datos sincronizados y recargados desde PostgreSQL en tiempo real.");
+                    JOptionPane.showMessageDialog(VentanaPrincipal.this, "Datos cargados desde PostgreSQL con éxito.", "Lectura de PostgreSQL", JOptionPane.INFORMATION_MESSAGE);
                 } catch (Exception ex) {
-                    log("[MYSQL ERROR] " + ex.getMessage());
+                    log("[POSTGRES ERROR] " + ex.getMessage());
                 } finally {
                     btnRecargarTodo.setEnabled(true);
-                    btnRecargarTodo.setText("Recargar Todo desde MySQL");
+                    btnRecargarTodo.setText("Recargar Todo desde PostgreSQL");
                 }
             }
         };
@@ -7776,7 +7776,7 @@ public class VentanaPrincipal extends JFrame {
         boolean conectado = ConexionBD.estaConectado();
         if (lblEstadoBD != null) {
             if (conectado) {
-                lblEstadoBD.setText("MySQL: CONECTADO - Tiempo Real");
+                lblEstadoBD.setText("PostgreSQL 18: CONECTADO - Tiempo Real");
                 lblEstadoBD.setForeground(verdeLibre);
             } else {
                 lblEstadoBD.setText("Modo Local - Memoria RAM");
@@ -7784,7 +7784,7 @@ public class VentanaPrincipal extends JFrame {
             }
         }
         if (barraEstadoFooter != null) {
-            barraEstadoFooter.actualizarEstadoMySQL(conectado ? "Conectado a MySQL - Puerto 3306" : "Modo Local - Memoria RAM", conectado);
+            barraEstadoFooter.actualizarEstadoMySQL(conectado ? "Conectado a PostgreSQL 18 - Puerto 5432" : "Modo Local - Memoria RAM", conectado);
         }
     }
 

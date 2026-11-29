@@ -11,14 +11,14 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO para gestion de equipajes en MySQL con try-with-resources integral (Leak-free)
+// DAO para gestion de equipajes en PostgreSQL
 public class EquipajeDAO {
 
     public boolean insertar(Equipaje equipaje) {
         if (equipaje == null) return false;
 
         String sql = "INSERT INTO equipaje (id, dni_pasajero, codigo_vuelo, peso, tipo) VALUES (?, ?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE dni_pasajero=VALUES(dni_pasajero), codigo_vuelo=VALUES(codigo_vuelo), peso=VALUES(peso), tipo=VALUES(tipo)";
+                     "ON CONFLICT (id) DO UPDATE SET dni_pasajero=EXCLUDED.dni_pasajero, codigo_vuelo=EXCLUDED.codigo_vuelo, peso=EXCLUDED.peso, tipo=EXCLUDED.tipo";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

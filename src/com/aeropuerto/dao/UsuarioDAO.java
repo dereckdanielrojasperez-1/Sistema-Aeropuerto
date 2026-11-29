@@ -9,16 +9,17 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-// DAO para autenticacion y control RBAC de usuarios en MySQL
+// DAO para autenticacion y control RBAC de usuarios en PostgreSQL
 public class UsuarioDAO {
 
-    // Insertar usuario
+    // Insertar o actualizar usuario
     public boolean insertar(Usuario usuario) {
         if (usuario == null) {
             return false;
         }
 
-        String sql = "INSERT INTO usuarios (usuario, clave, rol, dni, nombre) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO usuarios (usuario, clave, rol, dni, nombre) VALUES (?, ?, ?, ?, ?) " +
+                     "ON CONFLICT (usuario) DO UPDATE SET clave=EXCLUDED.clave, rol=EXCLUDED.rol, dni=EXCLUDED.dni, nombre=EXCLUDED.nombre";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

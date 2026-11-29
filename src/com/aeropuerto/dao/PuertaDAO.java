@@ -11,14 +11,14 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO para gestion de puertas de embarque en MySQL (Lista Circular) con try-with-resources integral
+// DAO para gestion de puertas de embarque en PostgreSQL (Lista Circular)
 public class PuertaDAO {
 
     public boolean insertar(PuertaEmbarque puerta) {
         if (puerta == null) return false;
 
         String sql = "INSERT INTO puertas_embarque (numero_puerta, terminal, estado, codigo_vuelo) VALUES (?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE terminal=VALUES(terminal), estado=VALUES(estado), codigo_vuelo=VALUES(codigo_vuelo)";
+                     "ON CONFLICT (numero_puerta) DO UPDATE SET terminal=EXCLUDED.terminal, estado=EXCLUDED.estado, codigo_vuelo=EXCLUDED.codigo_vuelo";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

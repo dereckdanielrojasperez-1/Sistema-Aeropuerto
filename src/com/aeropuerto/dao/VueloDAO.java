@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-// DAO para persistencia CRUD de vuelos en MySQL
+// DAO para persistencia CRUD de vuelos en PostgreSQL
 public class VueloDAO {
 
     // Insertar vuelo
@@ -20,9 +20,9 @@ public class VueloDAO {
 
         String sql = "INSERT INTO vuelos (codigo, origen, destino, fecha, hora_salida, hora_llegada, duracion, precio_base, clase_disponible) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE origen=VALUES(origen), destino=VALUES(destino), fecha=VALUES(fecha), " +
-                     "hora_salida=VALUES(hora_salida), hora_llegada=VALUES(hora_llegada), duracion=VALUES(duracion), " +
-                     "precio_base=VALUES(precio_base), clase_disponible=VALUES(clase_disponible)";
+                     "ON CONFLICT (codigo) DO UPDATE SET origen=EXCLUDED.origen, destino=EXCLUDED.destino, fecha=EXCLUDED.fecha, " +
+                     "hora_salida=EXCLUDED.hora_salida, hora_llegada=EXCLUDED.hora_llegada, duracion=EXCLUDED.duracion, " +
+                     "precio_base=EXCLUDED.precio_base, clase_disponible=EXCLUDED.clase_disponible";
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;

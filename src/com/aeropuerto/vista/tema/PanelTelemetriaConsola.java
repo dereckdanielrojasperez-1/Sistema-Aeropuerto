@@ -80,8 +80,8 @@ public class PanelTelemetriaConsola extends JPanel {
         panelAcciones.setOpaque(false);
 
         // Boton Primario Ambar (Rol Admin)
-        BotonPrimario btnSincronizar = new BotonPrimario("Sincronizar MySQL", AppIcon.database(13, Color.WHITE));
-        btnSincronizar.setPreferredSize(new Dimension(145, 28));
+        BotonPrimario btnSincronizar = new BotonPrimario("Sincronizar PostgreSQL", AppIcon.database(13, Color.WHITE));
+        btnSincronizar.setPreferredSize(new Dimension(165, 28));
         if (onSincronizarMySQL != null) btnSincronizar.addActionListener(onSincronizarMySQL);
         panelAcciones.add(btnSincronizar);
 
@@ -220,7 +220,7 @@ public class PanelTelemetriaConsola extends JPanel {
             nivel = "WARN";
         } else if (textoMayusculas.contains("EXITOS") || textoMayusculas.contains("CORRECT") || textoMayusculas.contains("RESOLVI") || textoMayusculas.contains("DESPEJAD") || textoMayusculas.contains("INICIAD")) {
             nivel = "OK";
-        } else if (textoMayusculas.contains("[MYSQL]") || textoMayusculas.contains("[PUERTAS]") || textoMayusculas.contains("[RUTAS]") || textoMayusculas.contains("[VUELOS]")) {
+        } else if (textoMayusculas.contains("[POSTGRES]") || textoMayusculas.contains("[MYSQL]") || textoMayusculas.contains("[PUERTAS]") || textoMayusculas.contains("[RUTAS]") || textoMayusculas.contains("[VUELOS]")) {
             nivel = "INFO";
         }
 

@@ -91,7 +91,7 @@ public class SmokeTestFase {
                 ventana.validate();
                 System.out.println("[OK 2.8] VentanaPrincipal redimensionada y validada a 1920x1080 (Full HD)");
 
-                // 8. Limpieza de datos temporales de prueba en memoria y MySQL
+                // 8. Limpieza de datos temporales de prueba en memoria y PostgreSQL
                 ctrl.eliminarEquipaje("MAL-TEST-1");
                 ctrl.eliminarEquipaje("MAL-TEST-2");
                 for (int idx = ctrl.obtenerContadorVuelos() - 1; idx >= 0; idx--) {

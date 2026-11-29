@@ -11,14 +11,14 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO para gestion de rutas en MySQL con try-with-resources integral
+// DAO para gestion de rutas en PostgreSQL
 public class RutaDAO {
 
     public boolean insertar(Ruta ruta) {
         if (ruta == null) return false;
 
         String sql = "INSERT INTO rutas (id, origen, destino, distancia) VALUES (?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE origen=VALUES(origen), destino=VALUES(destino), distancia=VALUES(distancia)";
+                     "ON CONFLICT (id) DO UPDATE SET origen=EXCLUDED.origen, destino=EXCLUDED.destino, distancia=EXCLUDED.distancia";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-// DAO para persistencia transaccional de pasajes y reservas en MySQL
+// DAO para persistencia transaccional de pasajes y reservas en PostgreSQL
 public class PasajeDAO {
 
     public boolean insertar(String idPasaje, String usuario, String codigoVuelo, String dniPasajero,
@@ -19,8 +19,8 @@ public class PasajeDAO {
         String nom = (nombrePasajero != null && !nombrePasajero.trim().isEmpty()) ? nombrePasajero.trim() : "Pasajero " + dniPasajero;
         String sql = "INSERT INTO pasajes (id_pasaje, usuario, codigo_vuelo, dni_pasajero, nombre_pasajero, fila, columna, tarifa_total, estado) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'CONFIRMADO') " +
-                     "ON DUPLICATE KEY UPDATE dni_pasajero=VALUES(dni_pasajero), nombre_pasajero=VALUES(nombre_pasajero), " +
-                     "tarifa_total=VALUES(tarifa_total), estado='CONFIRMADO'";
+                     "ON CONFLICT (id_pasaje) DO UPDATE SET dni_pasajero=EXCLUDED.dni_pasajero, nombre_pasajero=EXCLUDED.nombre_pasajero, " +
+                     "tarifa_total=EXCLUDED.tarifa_total, estado='CONFIRMADO'";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

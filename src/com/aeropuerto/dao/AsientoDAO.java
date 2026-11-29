@@ -8,7 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-// DAO para matriz de asientos (persistencia por vuelo en MySQL) con try-with-resources integral
+// DAO para matriz de asientos (persistencia por vuelo en PostgreSQL)
 public class AsientoDAO {
 
     private static final String VUELO_DEFECTO = "CP-2023";
@@ -22,7 +22,7 @@ public class AsientoDAO {
         String dni = (dniPasajero != null && !dniPasajero.trim().isEmpty()) ? dniPasajero.trim() : "Reservado";
 
         String sql = "INSERT INTO asientos (codigo_vuelo, fila, columna, estado, dni_pasajero) VALUES (?, ?, ?, 1, ?) " +
-                     "ON DUPLICATE KEY UPDATE estado = 1, dni_pasajero = VALUES(dni_pasajero)";
+                     "ON CONFLICT (codigo_vuelo, fila, columna) DO UPDATE SET estado = 1, dni_pasajero = EXCLUDED.dni_pasajero";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {
@@ -32,18 +32,8 @@ public class AsientoDAO {
                 ps.setString(4, dni);
                 return ps.executeUpdate() > 0;
             } catch (SQLException e) {
-                // Reintento de compatibilidad sin columna codigo_vuelo
-                String sqlCompat = "INSERT INTO asientos (fila, columna, estado, dni_pasajero) VALUES (?, ?, 1, ?) " +
-                                  "ON DUPLICATE KEY UPDATE estado = 1, dni_pasajero = VALUES(dni_pasajero)";
-                try (PreparedStatement psCompat = conexion.prepareStatement(sqlCompat)) {
-                    psCompat.setInt(1, fila);
-                    psCompat.setInt(2, columna);
-                    psCompat.setString(3, dni);
-                    return psCompat.executeUpdate() > 0;
-                } catch (SQLException ex) {
-                    System.err.println("[AsientoDAO] Error al ocupar asiento: " + ex.getMessage());
-                    return false;
-                }
+                System.err.println("[AsientoDAO] Error al ocupar asiento: " + e.getMessage());
+                return false;
             }
         } catch (SQLException e) {
             System.err.println("[AsientoDAO] Error de conexion al ocupar asiento: " + e.getMessage());
@@ -184,7 +174,7 @@ public class AsientoDAO {
         if (matriz == null) return false;
         String cod = (codigoVuelo != null && !codigoVuelo.trim().isEmpty()) ? codigoVuelo.trim() : VUELO_DEFECTO;
         String sql = "INSERT INTO asientos (codigo_vuelo, fila, columna, estado, dni_pasajero) VALUES (?, ?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE estado = VALUES(estado), dni_pasajero = VALUES(dni_pasajero)";
+                     "ON CONFLICT (codigo_vuelo, fila, columna) DO UPDATE SET estado = EXCLUDED.estado, dni_pasajero = EXCLUDED.dni_pasajero";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

@@ -11,7 +11,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO para gestion y persistencia de aeropuertos y terminales en MySQL con try-with-resources integral
+// DAO para gestion y persistencia de aeropuertos y terminales en PostgreSQL
 public class AeropuertoDAO {
 
     public boolean insertar(Aeropuerto a) {
@@ -19,9 +19,9 @@ public class AeropuertoDAO {
 
         String sql = "INSERT INTO aeropuertos (codigo_iata, nombre, ciudad, total_pistas, pistas_libres, capacidad_stands, aeronaves_actuales, estado, clima, supervisor_cargo) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE nombre=VALUES(nombre), ciudad=VALUES(ciudad), total_pistas=VALUES(total_pistas), " +
-                     "pistas_libres=VALUES(pistas_libres), capacidad_stands=VALUES(capacidad_stands), aeronaves_actuales=VALUES(aeronaves_actuales), " +
-                     "estado=VALUES(estado), clima=VALUES(clima), supervisor_cargo=VALUES(supervisor_cargo)";
+                     "ON CONFLICT (codigo_iata) DO UPDATE SET nombre=EXCLUDED.nombre, ciudad=EXCLUDED.ciudad, total_pistas=EXCLUDED.total_pistas, " +
+                     "pistas_libres=EXCLUDED.pistas_libres, capacidad_stands=EXCLUDED.capacidad_stands, aeronaves_actuales=EXCLUDED.aeronaves_actuales, " +
+                     "estado=EXCLUDED.estado, clima=EXCLUDED.clima, supervisor_cargo=EXCLUDED.supervisor_cargo";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

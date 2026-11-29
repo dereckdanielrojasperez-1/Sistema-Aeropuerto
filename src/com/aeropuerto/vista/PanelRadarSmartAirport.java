@@ -408,7 +408,7 @@ public class PanelRadarSmartAirport extends JPanel {
         if (btnResolverConflicto != null && conflictoActivo) {
             if (esAdmin) {
                 btnResolverConflicto.setText("Resolver Conflicto con Lista Circular");
-                btnResolverConflicto.setToolTipText("Ejecutar reasignación de aeronave en memoria RAM y persistir en MySQL");
+                btnResolverConflicto.setToolTipText("Ejecutar reasignación de aeronave en memoria RAM y persistir en PostgreSQL");
             } else {
                 btnResolverConflicto.setText("Resolver Conflicto [Requiere Admin]");
                 btnResolverConflicto.setToolTipText("Inicie sesión como Administrador para modificar la asignación de plataforma");
@@ -463,7 +463,7 @@ public class PanelRadarSmartAirport extends JPanel {
         return false;
     }
 
-    // Resolucion del conflicto aplicando la lista circular y persistiendo en MySQL
+    // Resolucion del conflicto aplicando la lista circular y persistiendo en PostgreSQL
     public void accionResolverConflicto() {
         if (!conflictoActivo) return;
 
@@ -503,7 +503,7 @@ public class PanelRadarSmartAirport extends JPanel {
                     "Resolución Operacional Completada:\n" +
                     "- Conflicto en Gate B12 mitigado exitosamente.\n" +
                     "- Vuelo " + vueloConflicto + " reasignado a Puerta 01 (C-646) mediante rotación de puertas.\n" +
-                    "- Estado sincronizado en tiempo real con MySQL.",
+                    "- Estado sincronizado en tiempo real con PostgreSQL.",
                     "Gemelo Digital - Resolución de Puerta", JOptionPane.INFORMATION_MESSAGE);
         }
     }
@@ -576,7 +576,7 @@ public class PanelRadarSmartAirport extends JPanel {
         repaint();
     }
 
-    // Actualiza tablas de arribos y salidas desde las estructuras reales en RAM y MySQL
+    // Actualiza tablas de arribos y salidas desde las estructuras reales en RAM y PostgreSQL
     public void refrescarDatos() {
         if (modeloArribos == null || modeloSalidas == null) return;
         modeloArribos.setRowCount(0);

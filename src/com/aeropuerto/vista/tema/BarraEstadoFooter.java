@@ -44,7 +44,7 @@ public class BarraEstadoFooter extends JPanel {
         JPanel panelChips = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 2));
         panelChips.setOpaque(false);
 
-        chipMysql = new ChipEstadoPanel("MySQL", "Verificando...", Theme.getWarning());
+        chipMysql = new ChipEstadoPanel("PostgreSQL", "Verificando...", Theme.getWarning());
         chipRam = new ChipEstadoPanel("RAM", "Calculando...", Theme.getInfo());
         chipTad = new ChipEstadoPanel("TADs", "Vuelos · Matriz 10x5 · Listas Enlazadas", Theme.getSuccess());
 
@@ -61,7 +61,7 @@ public class BarraEstadoFooter extends JPanel {
         lblEstadoTexto.setFont(FontManager.getIBMPlexSans(Font.PLAIN, 10f));
         lblEstadoTexto.setForeground(Theme.getMuted());
 
-        btnSincronizar = new JButton("Sincronizar MySQL");
+        btnSincronizar = new JButton("Sincronizar PostgreSQL");
         estilizarBotonChip(btnSincronizar, true);
         if (onSincronizar != null) btnSincronizar.addActionListener(onSincronizar);
 
@@ -110,9 +110,9 @@ public class BarraEstadoFooter extends JPanel {
 
     public void actualizarEstadoMySQL(String mensaje, boolean conectado) {
         if (conectado) {
-            chipMysql.actualizar("MySQL", "En Línea (3306)", Theme.getSuccess());
+            chipMysql.actualizar("PostgreSQL", "En Línea (5432)", Theme.getSuccess());
         } else {
-            chipMysql.actualizar("MySQL", "Offline / Local", Theme.getWarning());
+            chipMysql.actualizar("PostgreSQL", "Offline / Local", Theme.getWarning());
         }
         if (lblEstadoTexto != null && mensaje != null) {
             lblEstadoTexto.setText(mensaje);

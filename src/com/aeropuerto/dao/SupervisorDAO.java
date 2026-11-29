@@ -11,7 +11,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-// DAO para gestion y persistencia de supervisores de operaciones en MySQL con try-with-resources integral
+// DAO para gestion y persistencia de supervisores de operaciones en PostgreSQL
 public class SupervisorDAO {
 
     public boolean insertar(Supervisor s) {
@@ -19,8 +19,8 @@ public class SupervisorDAO {
 
         String sql = "INSERT INTO supervisores (id, nombre, dni, turno, rol, aeropuerto_asignado, estado) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?) " +
-                     "ON DUPLICATE KEY UPDATE nombre=VALUES(nombre), dni=VALUES(dni), turno=VALUES(turno), " +
-                     "rol=VALUES(rol), aeropuerto_asignado=VALUES(aeropuerto_asignado), estado=VALUES(estado)";
+                     "ON CONFLICT (id) DO UPDATE SET nombre=EXCLUDED.nombre, dni=EXCLUDED.dni, turno=EXCLUDED.turno, " +
+                     "rol=EXCLUDED.rol, aeropuerto_asignado=EXCLUDED.aeropuerto_asignado, estado=EXCLUDED.estado";
         try (Connection conexion = ConexionBD.obtenerConexion()) {
             if (conexion == null) return false;
             try (PreparedStatement ps = conexion.prepareStatement(sql)) {

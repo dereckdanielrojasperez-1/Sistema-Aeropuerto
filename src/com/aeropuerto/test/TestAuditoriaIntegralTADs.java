@@ -561,7 +561,7 @@ public class TestAuditoriaIntegralTADs {
         afirmar(bench.get(0).tiempoNanos >= 0, "Tiempo medido de ejecución en nanosegundos es consistente y no negativo");
     }
 
-    // 16. SERVICIO CENTRAL, PATRONES Y PERSISTENCIA MYSQL
+    // 16. SERVICIO CENTRAL, PATRONES Y PERSISTENCIA POSTGRESQL
     private static void probarServicioYAuditoria() {
         System.out.println("\n--- [16] PRUEBAS DE CAPA DE SERVICIO, PATRONES Y AUDITORÍA (12 TADs) ---");
         ControladorAeropuerto ctrl = new ControladorAeropuerto();
@@ -593,7 +593,7 @@ public class TestAuditoriaIntegralTADs {
                 "Diagnóstico Integral de TADs ejecutado en modo lectura verificando las 12 estructuras al 100%");
 
         afirmar(com.aeropuerto.util.ConexionBD.estaConectado(),
-                "Conexión activa en tiempo real con servidor MySQL 9.7 (puerto 3306 / aeropuerto_db)");
+                "Conexión activa en tiempo real con servidor PostgreSQL 18 (puerto 5432 / aeropuerto_db)");
 
         // Despacho digital de comprobantes SUNAT por correo electrónico (Requisito Académico)
         com.aeropuerto.servicio.ServicioCorreo srvCorreo = com.aeropuerto.servicio.ServicioCorreo.obtenerInstancia();

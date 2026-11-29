@@ -158,6 +158,9 @@ public class ControladorAeropuerto {
             encolarVueloPista("CP-2024");
         }
         sincronizarIndiceArbol();
+        if (ConexionBD.estaConectado()) {
+            sincronizarConBD();
+        }
     }
 
     // Inicializar 20 puertas estandar en el terminal (TAD Lista Circular)
@@ -214,18 +217,18 @@ public class ControladorAeropuerto {
 
             if (listaRutas == null || listaRutas.estaVacia()) {
                 listaRutas = new ListaDoble();
-                listaRutas.agregarRuta(new Ruta("RT301", "Lima", "Cusco", 580.0));
-                listaRutas.agregarRuta(new Ruta("RT302", "Lima", "Arequipa", 760.0));
-                listaRutas.agregarRuta(new Ruta("RT303", "Lima", "Iquitos", 1010.0));
-                listaRutas.agregarRuta(new Ruta("RT304", "Lima", "Piura", 850.0));
-                listaRutas.agregarRuta(new Ruta("RT305", "Lima", "Tarapoto", 620.0));
-                listaRutas.agregarRuta(new Ruta("RT306", "Lima", "Trujillo", 490.0));
+                agregarRuta(new Ruta("RT301", "Lima", "Cusco", 580.0));
+                agregarRuta(new Ruta("RT302", "Lima", "Arequipa", 760.0));
+                agregarRuta(new Ruta("RT303", "Lima", "Iquitos", 1010.0));
+                agregarRuta(new Ruta("RT304", "Lima", "Piura", 850.0));
+                agregarRuta(new Ruta("RT305", "Lima", "Tarapoto", 620.0));
+                agregarRuta(new Ruta("RT306", "Lima", "Trujillo", 490.0));
             }
             if (listaEquipaje == null || listaEquipaje.estaVacia()) {
                 listaEquipaje = new ListaSimple();
-                listaEquipaje.agregarMaleta(new Equipaje("EQ101", "45892147", "CP-2024", 18.5, "Bodega"));
-                listaEquipaje.agregarMaleta(new Equipaje("EQ102", "72314589", "CP-2024", 8.0, "Cabina"));
-                listaEquipaje.agregarMaleta(new Equipaje("EQ103", "10234567", "CP-2024", 24.5, "Bodega"));
+                agregarEquipaje(new Equipaje("EQ101", "45892147", "CP-2024", 18.5, "Bodega"));
+                agregarEquipaje(new Equipaje("EQ102", "72314589", "CP-2024", 8.0, "Cabina"));
+                agregarEquipaje(new Equipaje("EQ103", "10234567", "CP-2024", 24.5, "Bodega"));
             }
             if (colaPistaDespegue == null || colaPistaDespegue.estaVacia()) {
                 colaPistaDespegue = new Cola();
@@ -258,7 +261,7 @@ public class ControladorAeropuerto {
         }
     }
 
-    // Insercion local en arreglo con respaldo automatico en MySQL si esta conectado
+    // Insercion local en arreglo con respaldo automatico en PostgreSQL si esta conectado
     private void agregarVueloLocal(Vuelo vuelo) {
         if (vuelo == null) return;
         if (contadorVuelos >= vuelos.length) {
@@ -278,6 +281,25 @@ public class ControladorAeropuerto {
         }
     }
 
+    private void sincronizarPasajeroEnBD(String dni, String nombre, String clase, String codigoVuelo, int fila, int columna) {
+        if (dni == null || dni.trim().isEmpty() || !ConexionBD.estaConectado()) return;
+        String sql = "INSERT INTO pasajeros (dni, nombre, clase, codigo_vuelo, asiento_fila, asiento_columna) VALUES (?, ?, ?, ?, ?, ?) " +
+                     "ON CONFLICT (dni) DO UPDATE SET clase=EXCLUDED.clase, codigo_vuelo=EXCLUDED.codigo_vuelo, asiento_fila=EXCLUDED.asiento_fila, asiento_columna=EXCLUDED.asiento_columna";
+        try (java.sql.Connection con = ConexionBD.obtenerConexion()) {
+            if (con != null) {
+                try (java.sql.PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setString(1, dni.trim());
+                    ps.setString(2, nombre != null ? nombre.trim() : "Pasajero " + dni.trim());
+                    ps.setString(3, clase);
+                    ps.setString(4, codigoVuelo);
+                    ps.setInt(5, fila);
+                    ps.setInt(6, columna);
+                    ps.executeUpdate();
+                }
+            }
+        } catch (Exception ignored) {}
+    }
+
     // Redimensionamiento dinamico de arreglos
     private void redimensionarArregloVuelos() {
         int nuevaCapacidad = vuelos.length * 2;
@@ -288,7 +310,7 @@ public class ControladorAeropuerto {
         this.vuelos = nuevoArreglo;
     }
 
-    // Agregar vuelo al arreglo y a MySQL sin limites artificiales
+    // Agregar vuelo al arreglo y a PostgreSQL
     public String agregarVuelo(Vuelo vuelo) {
         if (vuelo == null) {
             return "Error: Datos del vuelo inválidos.";
@@ -312,7 +334,7 @@ public class ControladorAeropuerto {
 
         if (ConexionBD.estaConectado()) {
             vueloDAO.insertar(vuelo);
-            return "Vuelo " + vuelo.obtenerCodigo() + " registrado en Arreglo y MySQL.";
+            return "Vuelo " + vuelo.obtenerCodigo() + " registrado en Arreglo y PostgreSQL.";
         }
         return "Vuelo " + vuelo.obtenerCodigo() + " registrado en Arreglo (Modo Local).";
     }
@@ -671,6 +693,7 @@ public class ControladorAeropuerto {
                 String idPasaje = codigoVueloActivo + "-" + (fila + 1) + ((char) ('A' + columna));
                 double costo = calcularCostoAsiento(fila, columna, vActivo.obtenerPrecioBase());
                 pasajeDAO.insertar(idPasaje, usr, codigoVueloActivo, dniPasajero, "Pasajero " + dniPasajero, fila, columna, costo);
+                sincronizarPasajeroEnBD(dniPasajero, "Pasajero " + dniPasajero, (fila < 3 ? "VIP" : "Turista"), codigoVueloActivo, fila, columna);
             }
             return true;
         }
@@ -710,6 +733,17 @@ public class ControladorAeropuerto {
                 if (ConexionBD.estaConectado()) {
                     asientoDAO.liberarAsiento(accion.obtenerCodigoVuelo(), accion.obtenerFila(), accion.obtenerColumna());
                     pasajeDAO.cancelarPorAsiento(accion.obtenerCodigoVuelo(), accion.obtenerFila(), accion.obtenerColumna());
+                    try (java.sql.Connection con = ConexionBD.obtenerConexion()) {
+                        if (con != null) {
+                            try (java.sql.PreparedStatement ps = con.prepareStatement(
+                                    "DELETE FROM pasajeros WHERE codigo_vuelo = ? AND asiento_fila = ? AND asiento_columna = ?")) {
+                                ps.setString(1, accion.obtenerCodigoVuelo());
+                                ps.setInt(2, accion.obtenerFila());
+                                ps.setInt(3, accion.obtenerColumna());
+                                ps.executeUpdate();
+                            }
+                        }
+                    } catch (Exception ignored) {}
                 }
             }
         }
@@ -838,7 +872,7 @@ public class ControladorAeropuerto {
         return listaPuertas;
     }
 
-    // Registro de equipaje con validacion FK y persistencia en MySQL
+    // Registro de equipaje con validacion FK y persistencia en PostgreSQL
     public boolean agregarEquipaje(Equipaje e) {
         if (listaEquipaje.agregarMaleta(e)) {
             if (ConexionBD.estaConectado()) {
@@ -1021,8 +1055,8 @@ public class ControladorAeropuerto {
         return false;
     }
 
-    // Vaciar todas las estructuras en memoria y opcionalmente en MySQL
-    public boolean vaciarTodo(boolean vaciarMySQL) {
+    // Vaciar todas las estructuras en memoria y opcionalmente en PostgreSQL
+    public boolean vaciarTodo(boolean vaciarBD) {
         for (int i = 0; i < contadorVuelos; i++) {
             vuelos[i] = null;
         }
@@ -1043,29 +1077,48 @@ public class ControladorAeropuerto {
         }
         this.contadorSupervisores = 0;
 
-        if (vaciarMySQL && ConexionBD.estaConectado()) {
+        if (vaciarBD && ConexionBD.estaConectado()) {
             pasajeDAO.vaciarTabla();
+            try (java.sql.Connection c = ConexionBD.obtenerConexion();
+                 java.sql.Statement st = (c != null ? c.createStatement() : null)) {
+                if (st != null) st.executeUpdate("DELETE FROM pasajeros");
+            } catch (Exception ignored) {}
             asientoDAO.vaciarTabla();
             equipajeDAO.vaciarTabla();
             rutaDAO.vaciarTabla();
             puertaDAO.vaciarTabla();
             vueloDAO.vaciarTabla();
-            aeropuertoDAO.vaciarTabla();
             supervisorDAO.vaciarTabla();
+            aeropuertoDAO.vaciarTabla();
         }
         return true;
     }
 
-    // Sincronizacion total con MySQL
+    // Sincronizacion total con PostgreSQL
     public String sincronizarConBD() {
         if (!ConexionBD.estaConectado()) {
-            return "MySQL no disponible. Se continúa operando en memoria RAM.";
+            return "PostgreSQL no disponible. Se continúa operando en memoria RAM.";
         }
         try {
-            // Sincronizar vuelos
+            // Sincronizar vuelos, asientos, pasajes y pasajeros
             for (int i = 0; i < contadorVuelos; i++) {
                 vueloDAO.insertar(vuelos[i]);
-                asientoDAO.guardarMatrizCompleta(vuelos[i].obtenerCodigo(), vuelos[i].obtenerMatrizAsientos(), vuelos[i].obtenerMatrizPasajeros());
+                int[][] matAs = vuelos[i].obtenerMatrizAsientos();
+                String[][] matPas = vuelos[i].obtenerMatrizPasajeros();
+                asientoDAO.guardarMatrizCompleta(vuelos[i].obtenerCodigo(), matAs, matPas);
+                if (matAs != null && matPas != null) {
+                    for (int f = 0; f < 10; f++) {
+                        for (int c = 0; c < 5; c++) {
+                            if (matAs[f][c] == 1 && matPas[f][c] != null && !matPas[f][c].trim().isEmpty()) {
+                                String dniP = matPas[f][c].trim();
+                                String idPas = vuelos[i].obtenerCodigo() + "-" + (f + 1) + ((char) ('A' + c));
+                                String usr = (usuarioActual != null && usuarioActual.obtenerUsuario() != null) ? usuarioActual.obtenerUsuario() : "pasajero";
+                                pasajeDAO.insertar(idPas, usr, vuelos[i].obtenerCodigo(), dniP, "Pasajero " + dniP, f, c, calcularCostoAsiento(f, c, vuelos[i].obtenerPrecioBase()));
+                                sincronizarPasajeroEnBD(dniP, "Pasajero " + dniP, (f < 3 ? "VIP" : "Turista"), vuelos[i].obtenerCodigo(), f, c);
+                            }
+                        }
+                    }
+                }
             }
 
             // Sincronizar equipaje
@@ -1104,13 +1157,13 @@ public class ControladorAeropuerto {
                 if (supervisores[i] != null) supervisorDAO.insertar(supervisores[i]);
             }
 
-            return "Sincronización completada con éxito: Vuelos, Asientos, Equipaje, Rutas, Puertas, Aeropuertos y Supervisores respaldados en MySQL.";
+            return "Sincronización completada con éxito: Vuelos, Asientos, Equipaje, Rutas, Puertas, Aeropuertos y Supervisores respaldados en PostgreSQL.";
         } catch (Exception e) {
-            return "Error al sincronizar con MySQL: " + e.getMessage();
+            return "Error al sincronizar con PostgreSQL: " + e.getMessage();
         }
     }
 
-    // Cargar datos desde MySQL
+    // Cargar datos desde PostgreSQL
     public void cargarDesdeBD() {
         if (!ConexionBD.estaConectado()) {
             return;
@@ -1190,7 +1243,7 @@ public class ControladorAeropuerto {
         }
     }
 
-    // Conteo de registros en tablas MySQL en tiempo real
+    // Conteo de registros en tablas PostgreSQL en tiempo real
     public int[] obtenerConteoRegistrosBD() {
         int[] conteos = new int[8];
         if (!ConexionBD.estaConectado()) return conteos;
