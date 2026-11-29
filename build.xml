@@ -10,9 +10,6 @@
 <project name="Sistema_de_Aeropuerto" default="default" basedir=".">
     <description>Builds, tests, and runs the project Sistema de Aeropuerto.</description>
     <import file="nbproject/build-impl.xml"/>
-    <target name="-post-jar">
-        <copy file="${dist.jar}" tofile="${dist.dir}/PrimerAvance.jar" failonerror="false"/>
-    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 

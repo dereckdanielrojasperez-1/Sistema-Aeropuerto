@@ -10,7 +10,7 @@ Aplicación de escritorio en Java SE (JDK 21 / 25, Swing + FlatLaf) con persiste
 ## Compilación y Ejecución
 - **Limpiar y compilar JAR:** `clean_and_build.bat` o `ant clean compile jar`
 - **Ejecutar aplicación:** `java -jar dist/SistemaDeAeropuerto.jar` o `F6` desde Apache NetBeans IDE
-- **Ejecutar pruebas unitarias:** `java -cp "build/classes;lib/*" com.aeropuerto.test.TestAuditoriaIntegralTADs`
+- **Ejecutar pruebas unitarias:** `java -cp "dist/SistemaDeAeropuerto.jar;lib/*" com.aeropuerto.test.TestAuditoriaIntegralTADs`
 
 ## Perfiles de Acceso
 - **Pasajero:** Reserva directa de vuelos, cabina, equipaje y pase de abordar.

@@ -1,6 +1,4 @@
-# ============================================================================
-# .gitignore - Sistema de Aeropuerto (CORPAC S.A.)
-# ============================================================================
+# Reglas Git - Sistema de Aeropuerto (CORPAC S.A.)
 
 # Compilación y binarios NetBeans / Apache Ant
 build/

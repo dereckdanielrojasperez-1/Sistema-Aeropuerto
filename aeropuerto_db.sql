@@ -1,9 +1,4 @@
--- ========================================================
--- SISTEMA DE GESTION AEROPORTUARIA - CORPAC S.A.
--- Script SQL para creacion de base de datos y 9 tablas
--- con integridad referencial (FOREIGN KEY + ON DELETE CASCADE)
--- Curso: Algoritmos y Estructuras de Datos (100000I53N)
--- ========================================================
+-- Script SQL aeropuerto_db (CORPAC S.A.) - 9 tablas con llaves foraneas ON DELETE CASCADE
 
 CREATE DATABASE IF NOT EXISTS aeropuerto_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE aeropuerto_db;
